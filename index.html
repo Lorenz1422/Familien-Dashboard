@@ -2633,7 +2633,13 @@ function calendarEventOccursOn(event,dateKey) {
   var startKey = calendarEventStartKey(event);
   if (!startKey) return false;
   var rule = calendarParseRule(event.apple_rrule);
-  if (rule.FREQ && dateKey >= startKey) return calendarRecurringOccurrence(event,dateKey);
+  if (rule.FREQ && dateKey >= startKey) {
+    // DTSTART gehört zur Terminserie, auch wenn UNTIL fehlerhaft davor liegt.
+    if (dateKey === startKey) {
+      return calendarExdateKeys(event).indexOf(dateKey) === -1;
+    }
+    return calendarRecurringOccurrence(event,dateKey);
+  }
 
   if (event.ganztag && event.end_datum) {
     var exclusiveEnd = String(event.end_datum).substring(0,10);
