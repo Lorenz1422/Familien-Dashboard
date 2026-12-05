@@ -2382,18 +2382,22 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 /* iOS/iPadOS Login: Eingabefelder müssen zuverlässig antippbar und autofillfähig sein */
 #loginView:not(.hidden){
-  display:flex!important;position:fixed!important;inset:0!important;z-index:10000!important;
+  display:flex!important;position:relative!important;inset:auto!important;z-index:10000!important;
   align-items:flex-start!important;justify-content:center!important;
-  overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
-  padding:24px 16px!important;box-sizing:border-box!important;
+  width:100%!important;min-height:100vh!important;height:auto!important;
+  overflow:visible!important;padding:24px 16px 48px!important;box-sizing:border-box!important;
   background:var(--paper,#f7f3e7)!important;
+}
+body:has(#loginView:not(.hidden)){
+  height:auto!important;min-height:100vh!important;overflow:auto!important;
+  -webkit-overflow-scrolling:touch!important;
 }
 #loginView .login-card{
   position:relative!important;z-index:10001!important;width:100%!important;
   max-width:440px!important;margin:auto!important;pointer-events:auto!important;
 }
 #loginView form,#loginView label,#loginView input,#loginView button{
-  pointer-events:auto!important;touch-action:manipulation!important;
+  pointer-events:auto!important;touch-action:auto!important;
 }
 #loginView input{
   display:block!important;width:100%!important;min-height:48px!important;
@@ -2967,6 +2971,17 @@ async function handleSession(session) {
     setStatus("loginStatus",error.message || "Familienzugriff konnte nicht geprüft werden.","error");
   }
 }
+
+/* iPadOS: native focus from the user's touch, without delaying keyboard activation */
+["email","password"].forEach(function(id){
+  var field=document.getElementById(id);
+  field.addEventListener("touchend",function(){
+    if(document.activeElement!==field) field.focus();
+  },{passive:true});
+  field.addEventListener("click",function(){
+    if(document.activeElement!==field) field.focus();
+  });
+});
 
 document.getElementById("loginForm").addEventListener("submit",async function(event) {
   event.preventDefault();
