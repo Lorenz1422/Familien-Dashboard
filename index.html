@@ -2056,7 +2056,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 }
 
 
-/* iPhone Querformat: linke Navigation erzwingen und Kacheln vollständig darstellen */
+/* iPhone Querformat: linke Navigation + kompakte, vollständige Kachelanordnung */
 @media screen and (orientation:landscape) and (max-height:600px) and (max-width:1100px){
  html,body{min-height:100%!important;height:auto!important;padding:0!important;overflow-x:hidden!important}
  nav#mainNav,body nav#mainNav:not(.hidden){
@@ -2072,32 +2072,51 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
  nav#mainNav button{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;width:100%!important;min-height:34px!important;padding:7px 8px!important;gap:8px!important;font-size:10px!important;text-align:left!important}
  nav#mainNav button .nav-ico{width:17px!important;min-width:17px!important;font-size:13px!important}
  nav#mainNav .nav-side-note{display:block!important;margin-top:auto!important;padding:10px 7px 3px!important;font-size:9px!important}
- #appView{display:block!important;width:calc(100% - 168px)!important;max-width:none!important;margin:0 0 0 168px!important;padding:12px 14px 22px!important;box-sizing:border-box!important;min-width:0!important}
+ #appView{display:block!important;width:calc(100% - 168px)!important;max-width:none!important;margin:0 0 0 168px!important;padding:10px 12px 20px!important;box-sizing:border-box!important;min-width:0!important}
  body{padding-bottom:0!important}
- .home-hero{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;margin:0 0 10px!important}
+ .home-hero{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;margin:0 0 8px!important}
  .home-hero-copy{min-width:0!important;flex:1 1 auto!important}
- .home-hero h2{font-size:clamp(22px,3.5vw,29px)!important;line-height:1.05!important}
+ .home-hero h2{font-size:clamp(21px,3.2vw,28px)!important;line-height:1.05!important}
  .home-hero p{font-size:10px!important;margin:4px 0!important}
  .home-hero-side{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
  .home-clock{font-size:20px!important}
  .home-button{width:30px!important;height:30px!important}
  .home-date-pill{display:inline-flex!important;margin:4px 0 0!important;padding:5px 8px!important;font-size:9px!important}
- .dashboard.editorial-dashboard{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:start!important;gap:9px!important;width:100%!important;min-width:0!important;overflow:visible!important}
- .dashboard.editorial-dashboard>.card{grid-column:auto!important;grid-row:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:10px!important;box-sizing:border-box!important;overflow:visible!important}
- .dashboard.editorial-dashboard .calendar-home-card{grid-column:1 / -1!important}
- .dashboard.editorial-dashboard .home-meal-card{grid-column:1 / -1!important}
+ .home-section-heading{margin:7px 0!important}
+ .home-section-heading h2{font-size:17px!important}
+ .home-section-heading span{font-size:9px!important}
+ .dashboard.editorial-dashboard{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;overflow:visible!important}
+ .dashboard.editorial-dashboard>.card{grid-column:auto!important;grid-row:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:10px!important;box-sizing:border-box!important;overflow:hidden!important}
+ .dashboard.editorial-dashboard .calendar-home-card{grid-column:auto!important;grid-row:auto!important}
+ .dashboard.editorial-dashboard .home-meal-card{grid-column:auto!important;grid-row:auto!important}
  .dashboard.editorial-dashboard .tasks-home-card,.dashboard.editorial-dashboard .shopping-home-card{grid-column:auto!important}
- .home-vehicles{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;width:100%!important}
- .home-vehicles>*{min-width:0!important;width:100%!important}
- .home-vehicles .vehicle-photo{height:100px!important;max-height:100px!important}
- .home-vehicles .vehicle-tile-body{padding:9px 11px!important}
- .home-section-heading{margin:8px 0!important}
+ .dashboard.editorial-dashboard .card-label{font-size:8px!important;margin-bottom:5px!important}
+ .dashboard.editorial-dashboard h2{font-size:17px!important;line-height:1.15!important;margin:5px 0 8px!important}
+ .dashboard.editorial-dashboard .action-btn{font-size:9px!important;padding:7px 8px!important;margin-top:8px!important;white-space:normal!important}
+ .home-calendar-today,.home-preview-list,#homeTaskPreview{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+ .agenda-event,.task-home-row,.home-preview-row{min-width:0!important;gap:6px!important;font-size:10px!important}
+ .home-meal-plan{font-size:14px!important;line-height:1.25!important;min-height:0!important;overflow-wrap:anywhere!important}
+ .meal-foot{margin-top:8px!important;font-size:10px!important}
+ .home-vehicles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;width:100%!important}
+ .home-vehicles>*{min-width:0!important;width:100%!important;max-width:100%!important}
+ .home-vehicles .vehicle-tile{min-width:0!important;overflow:hidden!important}
+ .home-vehicles .vehicle-photo{height:92px!important;max-height:92px!important}
+ .home-vehicles .vehicle-tile-body{padding:9px 10px!important;min-width:0!important}
+ .home-vehicles .vehicle-tile-head h3{font-size:15px!important}
+ .home-vehicles .vehicle-metrics{gap:6px!important;min-width:0!important}
+ .home-vehicles .vehicle-metric{min-width:0!important}
+ .home-vehicles .vehicle-metric small{font-size:8px!important}
+ .home-vehicles .vehicle-metric strong{font-size:13px!important}
+ .home-vehicles .vehicle-live-note,.home-vehicles .elroq-advisor p{font-size:9px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
+ .home-vehicles .elroq-advisor{padding:8px!important;margin-top:7px!important}
+ .home-vehicles .elroq-advisor strong{font-size:10px!important}
+ .home-vehicles .action-btn{font-size:9px!important;padding:7px!important;white-space:normal!important}
+ .home-pv-card{padding:10px!important;min-width:0!important;overflow:hidden!important}
  .home-account-tile{margin-top:6px!important}
  .meal-planner-week{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}
- .meal-planner-day{min-width:0!important;min-height:68px!important;padding:5px 3px!important}
+ .meal-planner-day{min-width:0!important;min-height:60px!important;padding:4px 2px!important}
  .meal-planner-day small{font-size:8px!important;line-height:1.15!important}
 }
-
 </style>
 </head>
 
