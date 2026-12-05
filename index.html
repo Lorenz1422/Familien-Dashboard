@@ -2292,6 +2292,93 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   }
 }
 
+
+/* iPad quer: komplette Familien-Übersicht ohne vertikales Scrollen */
+@media screen and (pointer:coarse) and (min-width:700px) and (max-width:1400px) and (min-height:600px) and (orientation:landscape){
+  html,body{height:100%!important;min-height:0!important;overflow:hidden!important}
+  nav#mainNav{width:158px!important;min-width:158px!important;padding:12px 8px!important}
+  #appView{
+    position:relative!important;
+    width:calc(100% - 158px)!important;
+    height:100vh!important;max-height:100vh!important;
+    margin:0 0 0 158px!important;
+    padding:9px 13px!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  #start.page.active{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    grid-template-rows:58px 25px minmax(0,1.3fr) 24px minmax(0,1fr) 12px 22px 58px!important;
+    gap:6px 10px!important;
+    width:100%!important;height:100%!important;min-height:0!important;
+    overflow:hidden!important;align-content:stretch!important;
+  }
+  #start>.home-hero{grid-column:1/-1!important;grid-row:1!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:0!important;min-height:0!important}
+  #start .home-eyebrow{font-size:8px!important;margin-bottom:3px!important}
+  #start .home-hero h2{font-size:clamp(20px,2.4vw,27px)!important;line-height:1.05!important;margin:0 0 3px!important}
+  #start .home-hero p{font-size:9px!important;margin:2px 0!important}
+  #start .home-date-pill{margin-top:3px!important;padding:3px 7px!important;font-size:8px!important}
+  #start .home-hero-side{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+  #start .home-clock{font-size:21px!important}
+  #start .home-button{width:30px!important;height:30px!important}
+  #start>.home-section-heading:nth-of-type(2){grid-column:1/-1!important;grid-row:2!important;margin:0!important;align-self:end!important}
+  #start>.dashboard.editorial-dashboard{
+    grid-column:1/-1!important;grid-row:3!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    gap:7px!important;width:100%!important;height:100%!important;min-height:0!important;
+    overflow:hidden!important;
+  }
+  #start .dashboard.editorial-dashboard>.card{
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    grid-column:auto!important;grid-row:auto!important;
+    width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+    padding:9px 11px!important;overflow:hidden!important;border-radius:13px!important;
+  }
+  #start .dashboard.editorial-dashboard .card-label{font-size:8px!important;letter-spacing:.1em!important;margin:0 0 3px!important}
+  #start .dashboard.editorial-dashboard h2{font-size:15px!important;line-height:1.1!important;margin:2px 0 5px!important}
+  #start .dashboard.editorial-dashboard .action-btn{font-size:9px!important;padding:5px 8px!important;margin-top:auto!important;align-self:flex-start!important}
+  #start #homeCalendarToday{max-height:54px!important;overflow:hidden!important;font-size:9px!important}
+  #start #homeCalendarToday .home-calendar-event{padding:4px 6px!important;margin:3px 0!important;font-size:9px!important;line-height:1.2!important}
+  #start #homeCalendarToday .home-calendar-event strong{font-size:9px!important}
+  #start #homeTaskPreview{max-height:56px!important;overflow:hidden!important}
+  #start #homeTaskPreview .task-home-row{padding:3px 0!important;font-size:9px!important;line-height:1.15!important}
+  #start .home-preview-count{font-size:19px!important;margin:0 0 3px!important}
+  #start .home-preview-list{min-height:0!important;max-height:34px!important;overflow:hidden!important;margin:0!important;gap:2px!important}
+  #start .home-preview-row{padding:2px 0!important;font-size:9px!important}
+  #start .home-meal-plan{font-size:13px!important;line-height:1.2!important;min-height:0!important}
+  #start .meal-foot{margin-top:auto!important;font-size:9px!important}
+  #start>.home-section-heading-lower:nth-of-type(3){grid-column:1/-1!important;grid-row:4!important;margin:0!important;align-self:end!important}
+  #start>.home-vehicles{grid-column:1/-1!important;grid-row:5!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+  #start .home-vehicles>.vehicle-tile{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:0!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;border-radius:13px!important}
+  #start .home-vehicles .vehicle-photo{width:34%!important;min-width:34%!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+  #start .home-vehicles .vehicle-photo img{width:100%!important;height:100%!important;object-fit:cover!important}
+  #start .home-vehicles .vehicle-tile-body{flex:1 1 auto!important;min-width:0!important;padding:7px 9px!important;overflow:hidden!important}
+  #start .home-vehicles .vehicle-tile-head{margin:0 0 4px!important}
+  #start .home-vehicles .vehicle-tile-head h3{font-size:12px!important;margin:0!important}
+  #start .home-vehicles .vehicle-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
+  #start .home-vehicles .vehicle-metric{padding:4px 5px!important;min-width:0!important}
+  #start .home-vehicles .vehicle-metric small{font-size:8px!important}
+  #start .home-vehicles .vehicle-metric strong{font-size:13px!important}
+  #start .home-vehicles .vehicle-level-track{height:3px!important}
+  #start .home-vehicles .vehicle-live-note{font-size:8px!important;margin-top:3px!important}
+  #start .home-vehicles .elroq-advisor{padding:4px 6px!important;margin-top:3px!important}
+  #start .home-vehicles .elroq-advisor-label{font-size:7px!important}
+  #start .home-vehicles .elroq-advisor strong{font-size:8px!important}
+  #start .home-vehicles .elroq-advisor p{font-size:7px!important;line-height:1.1!important;margin:2px 0 0!important}
+  #start .home-vehicles .diesel-action{font-size:7px!important;padding:3px 5px!important;margin-top:3px!important}
+  #start>#vehicleDataStatus{grid-column:1/-1!important;grid-row:6!important;margin:0!important;font-size:7px!important;line-height:1!important;overflow:hidden!important}
+  #start>.home-section-heading-lower:nth-of-type(4){grid-column:1/-1!important;grid-row:7!important;margin:0!important;align-self:end!important}
+  #start>.home-pv-card{grid-column:1/-1!important;grid-row:8!important;display:flex!important;align-items:center!important;gap:12px!important;height:100%!important;min-height:0!important;padding:7px 12px!important;overflow:hidden!important}
+  #start .home-pv-icon{width:25px!important;height:25px!important;font-size:13px!important}
+  #start .home-pv-stat{gap:6px!important}
+  #start .home-pv-stat strong{font-size:15px!important}
+  #start .home-pv-stat small,#start .home-pv-updated{font-size:8px!important}
+  #start .home-pv-divider{height:24px!important}
+  #start>.home-account-tile{display:none!important}
+}
+
 </style>
 </head>
 
