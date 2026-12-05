@@ -138,6 +138,150 @@ p { line-height:1.45; margin:8px 0; font-size:14px; }
 .diesel-station-price { font-weight:800; font-size:15px; }
 .diesel-stations-meta { margin-top:8px; font-size:10px; opacity:.8; }
 
+/* FAHRZEUGKARTEN · ORGANIC EDITORIAL */
+.car-card {
+  grid-column:1 / -1;
+  background:#fbfaf6;
+  border:1px solid rgba(57,72,59,.07);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 12px 32px rgba(48,61,51,.06);
+  min-width:0;
+}
+.car-card > .card-label {
+  color:#7a8579;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+.car-card > h2 {
+  color:#28362f;
+  font:500 23px Georgia,"Times New Roman",serif;
+  margin:4px 0 15px;
+}
+.vehicle-showcase {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.vehicle-tile {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e6e3da;
+  border-radius:18px;
+  background:#fffefa;
+}
+.vehicle-photo {
+  height:142px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:linear-gradient(180deg,#f3f1eb 0%,#e9e8e1 100%);
+}
+.vehicle-photo img {
+  display:block;
+  width:100%;
+  height:100%;
+  padding:8px 10px 4px;
+  object-fit:contain;
+  object-position:center;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 8px 7px rgba(40,50,43,.12));
+}
+.vehicle-tile-body { padding:14px; }
+.vehicle-tile-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+  margin-bottom:12px;
+}
+.vehicle-tile-head h3 {
+  margin:0;
+  color:#28362f;
+  font:500 19px Georgia,"Times New Roman",serif;
+}
+.vehicle-updated {
+  flex:0 0 auto;
+  color:#8a8e83;
+  font-size:10px;
+  white-space:nowrap;
+  padding-top:4px;
+}
+.vehicle-metrics {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.vehicle-metric {
+  min-width:0;
+  padding:10px;
+  border-radius:12px;
+  background:#f3f4ee;
+}
+.vehicle-metric small {
+  display:block;
+  color:#7d847b;
+  font-size:10px;
+  line-height:1.3;
+}
+.vehicle-metric strong {
+  display:block;
+  margin-top:4px;
+  color:#28362f;
+  font-size:18px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.vehicle-level-track {
+  height:5px;
+  margin-top:8px;
+  border-radius:99px;
+  background:#e2e5dc;
+  overflow:hidden;
+}
+.vehicle-level-fill {
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:#84977f;
+  transition:width .25s ease;
+}
+.vehicle-live-note {
+  min-height:30px;
+  margin-top:10px;
+  color:#7d847b;
+  font-size:11px;
+  line-height:1.4;
+}
+.vehicle-tile .action-btn {
+  width:100%;
+  margin-top:8px;
+  font-size:12px;
+  padding:10px 12px;
+}
+.vehicle-tile .diesel-stations-result { color:#536354; }
+.vehicle-data-foot {
+  margin-top:12px;
+  color:#8a8e83;
+  font-size:10px;
+}
+@media(max-width:600px) {
+  .car-card { padding:14px; }
+  .vehicle-showcase { gap:9px; }
+  .vehicle-photo { height:92px; }
+  .vehicle-tile-body { padding:10px; }
+  .vehicle-tile-head { display:block; margin-bottom:9px; }
+  .vehicle-tile-head h3 { font-size:16px; }
+  .vehicle-updated { display:block; padding-top:3px; }
+  .vehicle-metrics { gap:6px; }
+  .vehicle-metric { padding:8px; }
+  .vehicle-metric strong { font-size:15px; }
+  .vehicle-live-note { font-size:10px; min-height:38px; }
+}
+
 
 nav {
   display:flex; justify-content:space-around; gap:7px;
@@ -745,6 +889,545 @@ a { color:#655B50; overflow-wrap:anywhere; }
   .calendar-navigation strong { font-size:13px; }
   .calendar-navigation button { padding:7px 9px; }
 }
+
+/* ORGANIC EDITORIAL · GLOBALER APP-RAHMEN */
+:root {
+  --sand:#f3f0e8;
+  --text:#28362f;
+  --muted:#7d847b;
+  --blue:#dfe8e8;
+  --green:#dfe5d8;
+  --pink:#f0e2d9;
+  --yellow:#f0e2d9;
+  --purple:#eef1e9;
+  --petrol:#fbfaf6;
+}
+html { background:var(--sand); }
+body {
+  padding:0 0 36px;
+  background:var(--sand);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header {
+  margin:0 0 22px 244px;
+  padding:20px clamp(22px,4vw,62px) 12px;
+  background:rgba(243,240,232,.96);
+  border-bottom:1px solid #e6e3da;
+}
+.brand-icon {
+  border-radius:14px;
+  background:#dfe5d8;
+  color:#344b3d;
+  box-shadow:none;
+}
+h1 {
+  font:500 27px/1.1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+  color:#28362f;
+}
+.subtitle { color:#7d847b; }
+.clock { font:500 30px Georgia,"Times New Roman",serif; color:#344b3d; }
+.weather { color:#7d847b; font-size:12px; }
+.home-button {
+  background:#e7e9df;
+  color:#344b3d;
+  box-shadow:none;
+}
+#appView {
+  max-width:1440px;
+  margin:0 auto 0 244px;
+  padding:0 clamp(22px,4vw,62px) 56px;
+}
+.account-line {
+  color:#7d847b;
+  border-bottom:1px solid #e6e3da;
+  padding:0 0 12px;
+  margin-bottom:22px;
+}
+.card,
+.calendar-card,
+.login-card {
+  background:#fbfaf6;
+  border:1px solid rgba(57,72,59,.055);
+  border-radius:22px;
+  box-shadow:0 12px 32px rgba(48,61,51,.06);
+  color:#28362f;
+}
+.card { padding:20px; }
+.blue,.green,.pink,.yellow,.purple,
+.meal-card,.meal-editor,.recipe-panel,
+.tasks-card,.shopping-card,.calendar-card,
+.solar-card,.solar-home-card,.charger-advisor-card {
+  background:#fbfaf6;
+}
+.meal-card,.meal-editor { background:#f0e2d9; }
+.shopping-card,.tasks-card { background:#eef1e9; }
+.solar-home-card,.solar-card { background:#dfe8e8; }
+.charger-advisor-card { background:#eef1e9; }
+.card-label {
+  color:#7a8579;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+h2,.calendar-topline h2,.section-head h2 {
+  color:#28362f;
+  font:500 22px/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+}
+.card-footer,.calendar-note,.calendar-status,
+.meal-selection,.subtitle { color:#7d847b; }
+p { color:#626f64; }
+a { color:#647861; }
+.action-btn {
+  border:1px solid #dfe5d8;
+  border-radius:12px;
+  background:#e7e9df;
+  color:#344b3d;
+  font-weight:650;
+  box-shadow:none;
+}
+.action-btn.primary { background:#dfe5d8; }
+.action-btn.danger { background:#f0e2d9; }
+.action-btn:disabled { opacity:.48; }
+input,textarea,select {
+  border:1px solid #dedfd6;
+  border-radius:11px;
+  background:#fffefa;
+  color:#28362f;
+}
+nav#mainNav {
+  position:fixed;
+  z-index:40;
+  left:0;top:0;bottom:0;right:auto;
+  width:244px;max-width:none;
+  margin:0;
+  padding:30px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  gap:6px;
+  border:0;
+  border-radius:0;
+  background:#344b3d;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+nav#mainNav::before {
+  content:"✳  FAMILIENZENTRALE";
+  display:block;
+  color:#f6f4ed;
+  font:600 14px Georgia,"Times New Roman",serif;
+  letter-spacing:.03em;
+  padding:7px 10px 28px;
+  margin-bottom:10px;
+  border-bottom:1px solid #536858;
+}
+nav#mainNav button {
+  flex:0 0 auto;
+  width:100%;
+  min-width:0;
+  text-align:left;
+  text-align-last:left;
+  border:0;
+  border-radius:12px;
+  padding:12px 13px;
+  background:transparent;
+  color:#d9e0d7;
+  font-size:13px;
+  font-weight:550;
+}
+nav#mainNav button.active,
+nav#mainNav button:hover {
+  background:#506657;
+  color:#fff;
+  box-shadow:none;
+}
+nav#mainNav button:active { transform:none; }
+.meal-day { background:#ffffff9c; }
+.meal-day.today { outline:2px solid #9aa88f; }
+.meal-badge { background:#f8eee8; color:#8e6655; }
+.week-nav-button,.calendar-navigation button,
+.calendar-view-switch button,.calendar-tab,.tasks-tab {
+  background:#e7e9df;
+  color:#344b3d;
+}
+.calendar-tab.active,.tasks-tab.active {
+  background:#fbfaf6;
+  outline:1px solid #9aa88f;
+}
+.calendar-event,.home-calendar-event,
+.task-line,.task-home-row,.task-card,
+.shopping-form,.recipe-item,.meal-day,
+.calendar-week-row,.calendar-event-item {
+  border-color:#e6e3da;
+}
+.recipe-filter { background:#e7e9df; color:#344b3d; }
+.recipe-filter.active { background:#fbfaf6; }
+.vehicle-tile { background:#fffefa; }
+.solar-metric,.solar-home-value,
+.charger-advisor-metric,.charger-advisor-recommendation {
+  background:#ffffffa8;
+}
+.login-wrap { margin:50px auto; }
+@media(max-width:900px) {
+  header { margin-left:210px; padding-left:22px; padding-right:22px; }
+  #appView { margin-left:210px; padding-left:22px; padding-right:22px; }
+  nav#mainNav { width:210px; padding-left:14px; padding-right:14px; }
+}
+@media(max-width:600px) {
+  body { padding:0 0 86px; }
+  header {
+    margin:0 0 17px;
+    padding:12px 14px;
+    align-items:center;
+    position:sticky;
+    top:0;
+    border-bottom:1px solid #e6e3da;
+  }
+  .brand { gap:9px; }
+  .brand-icon { width:38px;height:38px;font-size:21px; }
+  h1 { font-size:19px; }
+  .subtitle { font-size:10px; }
+  .clock { font-size:22px; }
+  .weather { font-size:10px; }
+  #appView {
+    margin:0;
+    padding:0 12px 26px;
+  }
+  nav#mainNav {
+    left:6px;right:6px;top:auto;bottom:6px;
+    width:auto;height:auto;
+    padding:6px;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-around;
+    align-items:stretch;
+    gap:2px;
+    border:1px solid #536858;
+    border-radius:18px;
+    background:#344b3d;
+    box-shadow:0 8px 24px rgba(40,54,47,.18);
+  }
+  nav#mainNav::before { display:none; }
+  nav#mainNav button {
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    padding:10px 2px;
+    text-align:center;
+    text-align-last:center;
+    color:#d9e0d7;
+    font-size:10px;
+    line-height:1.2;
+    border-radius:12px;
+  }
+  nav#mainNav button.active { background:#506657; color:#fff; }
+  .account-line { font-size:11px; margin-bottom:14px; }
+  .card,.calendar-card { border-radius:18px; }
+}
+
+
+/* HOMEPAGE GRID · responsive Organic Editorial layout */
+.dashboard {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.dashboard > .meal-card,
+.dashboard > .car-card { grid-column:1 / -1; }
+.dashboard > .solar-home-card,
+.dashboard > .charger-advisor-card { grid-column:span 1; }
+@media(max-width:900px) {
+  .dashboard { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .dashboard { grid-template-columns:1fr; gap:13px; }
+  .dashboard > .meal-card,
+  .dashboard > .car-card,
+  .dashboard > .solar-home-card,
+  .dashboard > .charger-advisor-card { grid-column:auto; }
+  .vehicle-showcase { grid-template-columns:1fr; }
+}
+
+/* HOMEPAGE QUICK PREVIEWS · shopping & recipes */
+.shopping-home-card { background:#eef1e9; }
+.recipes-home-card { background:#fbfaf6; }
+.home-preview-count { font:500 25px/1.2 Georgia,"Times New Roman",serif; color:#344b3d; margin:5px 0 12px; }
+.home-preview-list { display:grid; gap:7px; margin:0 0 14px; min-height:54px; }
+.home-preview-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid #e6e3da; font-size:13px; }
+.home-preview-row span:last-child { color:#7d847b; font-size:11px; white-space:nowrap; }
+.home-preview-empty { color:#7d847b; font-size:12px; padding:8px 0; }
+.home-preview-list + .action-btn { margin-top:2px; }
+
+
+/* SUBPAGES · ORGANIC EDITORIAL CONSISTENCY */
+.page { min-width:0; }
+.page > .card,
+.page > .calendar-card,
+.page > .recipe-detail {
+  background:#fbfaf6;
+  border:1px solid #e6e3da;
+  border-radius:22px;
+  box-shadow:0 12px 32px rgba(48,61,51,.055);
+  color:#34443a;
+}
+.page .card-label {
+  color:#7d897d;
+  font-size:10px;
+  letter-spacing:.15em;
+  font-weight:700;
+}
+.page h2 {
+  color:#28362f;
+  font:500 25px/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+  margin:4px 0 12px;
+}
+.page p { color:#707b70; line-height:1.6; }
+.page .action-btn {
+  border:1px solid #dfe3d9;
+  border-radius:11px;
+  background:#e9ece4;
+  color:#344b3d;
+  box-shadow:none;
+  transition:background .15s ease, transform .15s ease;
+}
+.page .action-btn.primary { background:#dfe8dc; border-color:#d4dfd1; }
+.page .action-btn.danger { background:#f0e2dc; border-color:#ead5ce; color:#84584d; }
+.page .action-btn:hover { background:#e0e6dc; }
+.page .action-btn:active { transform:translateY(1px); }
+.page input,.page textarea,.page select {
+  border:1px solid #dedfd6;
+  border-radius:11px;
+  background:#fffefa;
+  color:#34443a;
+  box-shadow:none;
+  padding:12px 13px;
+}
+.page input:focus,.page textarea:focus,.page select:focus {
+  outline:2px solid #a9b8a3;
+  outline-offset:1px;
+}
+.page label { color:#59685c; font-size:12px; letter-spacing:.01em; }
+.page .status { color:#788477; }
+.page .status.error { color:#a34e48; }
+.page .status.success { color:#527657; }
+
+/* Kalender */
+.calendar-card { padding:clamp(16px,2.5vw,26px); }
+.calendar-topline { align-items:center; padding-bottom:17px; border-bottom:1px solid #e8e7df; }
+.calendar-topline h2 { font-size:27px; }
+.calendar-note { color:#7d897d; }
+.calendar-tabs { gap:8px; margin:17px 0; }
+.calendar-tab,.calendar-view-switch button {
+  border:1px solid #e0e3da;
+  border-radius:999px;
+  background:#f0f1eb;
+  color:#59685c;
+  padding:9px 14px;
+  font-size:12px;
+}
+.calendar-tab.active,.calendar-view-switch button.active {
+  background:#344b3d;
+  color:#fff;
+  outline:0;
+  border-color:#344b3d;
+}
+.calendar-navigation { margin:16px 0 12px; }
+.calendar-navigation strong { color:#344b3d; font:500 19px Georgia,"Times New Roman",serif; }
+.calendar-navigation button,.calendar-week-heading button {
+  background:#eef0e9;
+  border:1px solid #e0e3da;
+  color:#344b3d;
+  border-radius:10px;
+}
+.calendar-view-switch { max-width:300px; }
+.calendar-month-grid { gap:6px; }
+.calendar-weekday { color:#899286; font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.calendar-day { background:#f1f2ec; border:1px solid #e8e9e1; border-radius:11px; min-height:104px; }
+.calendar-day.today,.calendar-week-column.today { background:#f8f6ee; outline:2px solid #a4b39b; }
+.calendar-day-event { background:#dfe8dc; color:#465b49; border-radius:6px; }
+.calendar-day-event.birthday,.calendar-event-item.birthday,.birthday-item { background:#f2e4e3; }
+.calendar-day-event.all-day { background:#eee8d9; }
+.calendar-week-column,.calendar-week-row,.calendar-event-item,.birthday-item,.calendar-empty {
+  background:#f1f2ec;
+  border:1px solid #e7e8e0;
+  border-radius:13px;
+}
+.calendar-event-item.birthday,.birthday-item { border-color:#ead9d7; }
+.calendar-event-title { color:#344b3d; }
+.calendar-event-meta,.calendar-week-date small,.birthday-age { color:#818b7e; }
+.calendar-status { color:#7d897d; }
+
+/* Essen und Rezepte */
+.meal-editor,.recipe-panel {
+  background:#fbfaf6;
+  border:1px solid #e6e3da;
+  border-radius:22px;
+  padding:clamp(16px,2.5vw,26px);
+  box-shadow:0 12px 32px rgba(48,61,51,.05);
+}
+.meal-editor { margin-bottom:16px; }
+.recipe-panel { margin-top:16px; }
+.meal-editor .form-row { margin-top:8px; }
+.meal-selection { color:#7d897d; }
+.recipe-search { margin-top:14px; }
+.recipe-filters { gap:7px; }
+.recipe-filter {
+  border:1px solid #e0e3da;
+  background:#eef0e9;
+  color:#59685c;
+  border-radius:999px;
+  padding:9px 13px;
+}
+.recipe-filter.active { background:#344b3d; color:#fff; outline:0; border-color:#344b3d; }
+.recipe-count { color:#899286; }
+.recipe-grid { gap:12px; }
+.recipe-item,.recipe-detail-section {
+  background:#f1f2ec;
+  border:1px solid #e7e8e0;
+  border-radius:15px;
+}
+.recipe-item { padding:16px; }
+.recipe-item strong { color:#344b3d; font:500 17px/1.35 Georgia,"Times New Roman",serif; }
+.recipe-item small { color:#7d897d; }
+.recipe-actions button { border-radius:9px; }
+.recipe-detail { padding:clamp(16px,2.5vw,26px); }
+.recipe-detail-section h3 { color:#344b3d; font:500 17px Georgia,"Times New Roman",serif; }
+.recipe-detail-text { color:#536256; }
+
+/* Einkaufsliste */
+.shopping-card { padding:clamp(16px,2.5vw,26px); }
+.shopping-form {
+  background:#f1f2ec;
+  border:1px solid #e5e8df;
+  border-radius:16px;
+  padding:17px;
+  margin:18px 0;
+}
+.shopping-form h2 { font-size:20px; margin-bottom:14px; }
+.shopping-form-grid,.tasks-form-grid { gap:0 14px; }
+.shopping-category,.shopping-item,.shopping-empty,
+.shopping-list-category,.shopping-category-heading {
+  border-color:#e6e8df;
+}
+.shopping-category { background:#f5f5f0; border-radius:14px; padding:13px; }
+.shopping-item {
+  background:#fffefa;
+  border:1px solid #e9eae3;
+  border-radius:11px;
+  padding:11px 13px;
+  margin-top:7px;
+}
+.shopping-check { accent-color:#607b62; }
+.shopping-empty { background:#f1f2ec; border-radius:13px; padding:18px; color:#7d897d; }
+
+/* Aufgaben */
+.tasks-card { padding:clamp(16px,2.5vw,26px); }
+.tasks-form {
+  background:#f1f2ec;
+  border:1px solid #e5e8df;
+  border-radius:16px;
+  padding:17px;
+  margin:18px 0;
+}
+.tasks-form h2 { font-size:20px; margin-bottom:14px; }
+.tasks-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.tasks-tab {
+  border:1px solid #e0e3da;
+  border-radius:999px;
+  background:#eef0e9;
+  color:#59685c;
+  padding:9px 14px;
+  font-size:12px;
+}
+.tasks-tab.active { background:#344b3d; color:#fff; border-color:#344b3d; outline:0; }
+.task-section-title { color:#7d897d; font-size:11px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; margin:20px 0 9px; }
+.task-card,.task-history-item,.task-empty {
+  background:#f1f2ec;
+  border:1px solid #e6e8df;
+  border-radius:14px;
+  padding:14px;
+  margin-top:8px;
+}
+.task-card.overdue { background:#f5ece7; border-color:#eadbd2; }
+.task-card-title { color:#344b3d; font:500 17px Georgia,"Times New Roman",serif; }
+.task-card-meta,.task-card-description { color:#7b877a; }
+.task-card-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.task-card-actions button { border:1px solid #e0e3da; border-radius:9px; background:#e8ece4; color:#435747; padding:8px 10px; font-family:inherit; font-size:11px; font-weight:600; }
+.task-card-actions .task-done { background:#dfe8dc; }
+.task-card-actions .task-delete { background:#f0e2dc; color:#84584d; }
+.task-history-item { color:#667365; font-size:12px; line-height:1.5; }
+.task-empty { color:#7d897d; }
+
+/* PV & Energie */
+.solar-card { padding:clamp(16px,2.5vw,26px); }
+.solar-topline { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-bottom:17px; border-bottom:1px solid #e8e7df; }
+.solar-topline h2 { font-size:27px; }
+.solar-group-title { color:#536653; font:500 18px Georgia,"Times New Roman",serif; margin:22px 0 11px; }
+.solar-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.solar-metric {
+  min-width:0;
+  background:#f1f2ec;
+  border:1px solid #e7e8e0;
+  border-radius:14px;
+  padding:14px;
+}
+.solar-metric-label { color:#899286; font-size:10px; line-height:1.4; letter-spacing:.06em; text-transform:uppercase; }
+.solar-metric-value { display:block; color:#344b3d; font:500 clamp(19px,2.2vw,25px) Georgia,"Times New Roman",serif; margin-top:7px; overflow-wrap:anywhere; }
+.solar-status,.solar-note,.solar-updated { color:#7d897d; }
+.solar-status { background:#edf1e9; border:1px solid #e2e8de; border-radius:12px; padding:11px 13px; margin-top:14px; }
+
+@media(max-width:760px) {
+  .solar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .calendar-week-row { grid-template-columns:78px minmax(0,1fr); }
+}
+@media(max-width:600px) {
+  .page > .card,.page > .calendar-card,.page > .recipe-detail { border-radius:17px; }
+  .page h2 { font-size:22px; }
+  .calendar-topline,.solar-topline { align-items:stretch; flex-direction:column; }
+  .calendar-topline .action-btn,.solar-topline .action-btn { width:100%; }
+  .calendar-month-grid { gap:3px; }
+  .calendar-day { min-height:66px; padding:5px 3px; border-radius:7px; }
+  .calendar-day-number { font-size:10px; }
+  .calendar-day-event { font-size:8px; padding:3px; }
+  .calendar-weekday { font-size:9px; padding:5px 0; }
+  .calendar-navigation { flex-wrap:wrap; }
+  .calendar-navigation strong { min-width:calc(100% - 110px); order:-1; }
+  .recipe-grid { grid-template-columns:1fr; }
+  .recipe-detail-header { flex-direction:column; }
+  .shopping-form,.tasks-form { padding:13px; }
+  .solar-grid { gap:7px; }
+  .solar-metric { padding:11px; }
+  .solar-metric-label { font-size:9px; }
+  .solar-metric-value { font-size:19px; }
+}
+
+/* Feinschliff für dynamisch gerenderte Listen */
+.shopping-toolbar,.tasks-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:14px 0; }
+.shopping-category { color:#718071; font-size:11px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.shopping-item { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.shopping-item-main { display:flex; align-items:center; gap:10px; min-width:0; }
+.shopping-item-name { color:#344b3d; font-size:14px; overflow-wrap:anywhere; }
+.shopping-item-store { color:#899286; font-size:11px; }
+.shopping-item-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.shopping-item-actions button { border:1px solid #e0e3da; border-radius:8px; background:#eef0e9; color:#59685c; padding:7px 9px; font-family:inherit; font-size:11px; font-weight:600; }
+.shopping-check,.task-check { accent-color:#607b62; }
+.tasks-tab { cursor:pointer; }
+@media(max-width:600px) {
+  .shopping-item { align-items:flex-start; }
+  .shopping-item-actions { flex-shrink:0; }
+}
+
+/* Listenstruktur: Kategorie, Artikel und Status */
+.shopping-category { padding:13px 0; border-bottom:1px solid #e8e9e1; }
+.shopping-category h3 { margin:0 0 9px; color:#718071; font-size:11px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.shopping-item-main { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.shopping-item.done .shopping-item-name { color:#9aa195; text-decoration:line-through; }
+.shopping-item-actions button { min-width:32px; min-height:32px; }
+.solar-status.error { background:#f5ece7; border-color:#eadbd2; color:#96584d; }
+.tasks-tab { cursor:pointer; }
 </style>
 </head>
 
@@ -752,7 +1435,7 @@ a { color:#655B50; overflow-wrap:anywhere; }
 
 <header>
   <div class="brand">
-    <div class="brand-icon">❤️</div>
+    <div class="brand-icon">✳</div>
     <div>
       <h1>Unsere Familienzentrale</h1>
       <div class="subtitle" id="date">Willkommen bei uns zu Hause</div>
@@ -813,7 +1496,6 @@ a { color:#655B50; overflow-wrap:anywhere; }
         </div>
         <button class="action-btn task-home-more" type="button" onclick="showPage('aufgaben',document.getElementById('navAufgaben'))">Aufgaben ansehen →</button>
       </div>
-</div>
 
       <div class="card meal-card">
         <div class="meal-header">
@@ -839,41 +1521,84 @@ a { color:#655B50; overflow-wrap:anywhere; }
         </div>
       </div>
 
-      <div class="card car-card">
-        <div class="card-label">Unsere Fahrzeuge</div>
-        <h2>🚗 Familienautos</h2>
-        <div class="vehicle-status-list">
-          <div class="vehicle-status-item">
-            <div class="vehicle-status-heading">
-              <strong>⚡ Škoda Elroq</strong>
-              <span id="elroqVehicleUpdated">–</span>
+      <article class="card shopping-home-card">
+        <div class="card-label">Gut vorbereitet</div>
+        <h2>Unsere Einkaufsliste</h2>
+        <div class="home-preview-count" id="homeShoppingCount">Einkaufsliste wird geladen …</div>
+        <div class="home-preview-list" id="homeShoppingPreview"></div>
+        <button class="action-btn" type="button" onclick="showPage('einkaufen',document.getElementById('navEinkaufen'))">Einkaufsliste öffnen →</button>
+      </article>
+
+      <article class="card recipes-home-card">
+        <div class="card-label">Ideen für später</div>
+        <h2>Unsere Rezepte</h2>
+        <div class="home-preview-count" id="homeRecipeCount">Rezepte werden geladen …</div>
+        <div class="home-preview-list" id="homeRecipePreview"></div>
+        <button class="action-btn" type="button" onclick="showPage('essen',document.getElementById('navEssen'))">Rezepte entdecken →</button>
+      </article>
+
+      <section class="card car-card">
+        <div class="card-label">Mobilität · Unsere Fahrzeuge</div>
+        <h2>Unterwegs mit der Familie</h2>
+        <div class="vehicle-showcase">
+          <article class="vehicle-tile">
+            <div class="vehicle-photo">
+              <img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.06.jpeg" alt="Škoda Elroq">
             </div>
-            <div class="vehicle-status-values">
-              <div><small>Batterie</small><strong id="elroqSoc">–</strong></div>
-              <div><small>Reichweite</small><strong id="elroqRange">–</strong></div>
-              <div><small>Ladeleistung</small><strong id="elroqChargePower">–</strong></div>
+            <div class="vehicle-tile-body">
+              <div class="vehicle-tile-head">
+                <h3>Škoda Elroq</h3>
+                <span class="vehicle-updated" id="elroqVehicleUpdated">–</span>
+              </div>
+              <div class="vehicle-metrics">
+                <div class="vehicle-metric">
+                  <small>Akku</small>
+                  <strong id="elroqSoc">–</strong>
+                  <div class="vehicle-level-track"><span class="vehicle-level-fill" id="elroqSocBar"></span></div>
+                </div>
+                <div class="vehicle-metric">
+                  <small>Reichweite</small>
+                  <strong id="elroqRange">–</strong>
+                </div>
+                <div class="vehicle-metric hidden" id="elroqChargePowerWrap">
+                  <small>Ladeleistung</small>
+                  <strong id="elroqChargePower">–</strong>
+                </div>
+              </div>
+              <div class="vehicle-live-note" id="elroqChargeState">Fahrzeugdaten werden geladen …</div>
             </div>
-            <div class="vehicle-status-note" id="elroqChargeState">Fahrzeugdaten werden geladen …</div>
-          </div>
-          <div class="vehicle-status-item">
-            <div class="vehicle-status-heading">
-              <strong>⛽ Škoda Superb</strong>
-              <span id="superbVehicleUpdated">–</span>
+          </article>
+          <article class="vehicle-tile">
+            <div class="vehicle-photo">
+              <img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.25.jpeg" alt="Škoda Superb">
             </div>
-            <div class="vehicle-status-values">
-              <div><small>Tank</small><strong id="superbFuel">–</strong></div>
-              <div><small>Reichweite</small><strong id="superbRange">–</strong></div>
+            <div class="vehicle-tile-body">
+              <div class="vehicle-tile-head">
+                <h3>Škoda Superb</h3>
+                <span class="vehicle-updated" id="superbVehicleUpdated">–</span>
+              </div>
+              <div class="vehicle-metrics">
+                <div class="vehicle-metric">
+                  <small>Tank</small>
+                  <strong id="superbFuel">–</strong>
+                  <div class="vehicle-level-track"><span class="vehicle-level-fill" id="superbFuelBar"></span></div>
+                </div>
+                <div class="vehicle-metric">
+                  <small>Reichweite</small>
+                  <strong id="superbRange">–</strong>
+                </div>
+              </div>
+              <div class="vehicle-live-note" id="dieselAdvisorHint">Tankstellen-Suche wird anhand der Reichweite freigeschaltet.</div>
+              <button class="action-btn" id="dieselStationsButton" type="button"
+                onclick="loadDieselStations()" disabled>
+                Günstige Dieselpreise anzeigen
+              </button>
+              <div id="dieselStationsResult" class="diesel-stations-result" aria-live="polite"></div>
             </div>
-            <div class="vehicle-status-note" id="dieselAdvisorHint">Tankstellen-Suche wird anhand der Reichweite freigeschaltet.</div>
-            <button class="action-btn" id="dieselStationsButton" type="button"
-              style="margin-top:10px;width:100%" onclick="loadDieselStations()" disabled>
-              ⛽ Günstige Dieselpreise anzeigen
-            </button>
-            <div id="dieselStationsResult" class="diesel-stations-result" aria-live="polite"></div>
-          </div>
+          </article>
         </div>
-        <div class="card-footer" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
-      </div>
+        <div class="vehicle-data-foot" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
+      </section>
  
       <div class="card solar-home-card">
         <div class="card-label">Unsere Energie · Sungrow</div>
@@ -1596,14 +2321,34 @@ async function loadVehicleData() {
 
     set("elroqSoc", elroq ? vehicleNumber(elroq.ladestand_prozent, "%") : "–");
     set("elroqRange", elroq ? vehicleNumber(elroq.reichweite_km, "km") : "–");
-    set("elroqChargePower", elroq ? vehicleNumber(elroq.ladeleistung_kw, "kW", 1) : "–");
+    var chargePower = elroq && elroq.ladeleistung_kw !== null && elroq.ladeleistung_kw !== ""
+      ? Number(elroq.ladeleistung_kw) : NaN;
+    var isCharging = Number.isFinite(chargePower) && chargePower > 0.05;
+    var chargePowerWrap = document.getElementById("elroqChargePowerWrap");
+    if (chargePowerWrap) chargePowerWrap.classList.toggle("hidden", !isCharging);
+    set("elroqChargePower", isCharging ? vehicleNumber(chargePower, "kW", 1) : "–");
     set("elroqVehicleUpdated", elroq ? vehicleUpdated(elroq.abgerufen_am) : "Noch keine Daten");
     set("elroqChargeState", elroq
-      ? (elroq.stecker_status === "CONNECTED" ? "Ladekabel verbunden" : "Ladekabel nicht angeschlossen")
+      ? (isCharging
+          ? "Lädt gerade · tatsächliche Ladeleistung"
+          : (elroq.stecker_status === "CONNECTED" ? "Angeschlossen · lädt aktuell nicht" : "Ladekabel nicht angeschlossen"))
       : "Noch keine Fahrzeugdaten gespeichert");
+
+    var elroqSocBar = document.getElementById("elroqSocBar");
+    if (elroqSocBar) {
+      var elroqSocValue = elroq && elroq.ladestand_prozent !== null ? Number(elroq.ladestand_prozent) : NaN;
+      elroqSocBar.style.width = Number.isFinite(elroqSocValue)
+        ? Math.max(0,Math.min(100,elroqSocValue)) + "%" : "0%";
+    }
 
     set("superbFuel", superb ? vehicleNumber(superb.tankstand_prozent, "%") : "–");
     set("superbRange", superb ? vehicleNumber(superb.reichweite_km, "km") : "–");
+    var superbFuelBar = document.getElementById("superbFuelBar");
+    if (superbFuelBar) {
+      var superbFuelValue = superb && superb.tankstand_prozent !== null ? Number(superb.tankstand_prozent) : NaN;
+      superbFuelBar.style.width = Number.isFinite(superbFuelValue)
+        ? Math.max(0,Math.min(100,superbFuelValue)) + "%" : "0%";
+    }
     updateDieselStationsButton(superb ? superb.reichweite_km : null);
     set("superbVehicleUpdated", superb ? vehicleUpdated(superb.abgerufen_am) : "Noch keine Daten");
 
@@ -2238,6 +2983,7 @@ document.getElementById("closeRecipeDetailButton").addEventListener("click",func
 
 /* REZEPTE ANZEIGEN, SUCHEN UND FILTERN */
 function renderRecipes() {
+  renderHomeRecipePreview();
   var list = document.getElementById("recipeList");
   if (!list) return;
   list.innerHTML = "";
@@ -3235,7 +3981,73 @@ function shoppingStoreValue() {
   return selected;
 }
 
+function renderHomeShoppingPreview() {
+  var count = document.getElementById("homeShoppingCount");
+  var list = document.getElementById("homeShoppingPreview");
+  if (!count || !list) return;
+  var openItems = shoppingItems.filter(function(item) { return !item.erledigt; });
+  count.textContent = openItems.length + (openItems.length === 1 ? " Artikel offen" : " Artikel offen");
+  list.innerHTML = "";
+  if (!openItems.length) {
+    var empty = document.createElement("div");
+    empty.className = "home-preview-empty";
+    empty.textContent = shoppingItems.length ? "Alles auf der Einkaufsliste ist erledigt." : "Noch keine Artikel eingetragen.";
+    list.appendChild(empty);
+    return;
+  }
+  openItems.slice(0,4).forEach(function(item) {
+    var row = document.createElement("div");
+    row.className = "home-preview-row";
+    var name = document.createElement("span");
+    name.textContent = item.artikel;
+    var category = document.createElement("span");
+    category.textContent = item.kategorie || "Sonstiges";
+    row.appendChild(name);
+    row.appendChild(category);
+    list.appendChild(row);
+  });
+  if (openItems.length > 4) {
+    var more = document.createElement("div");
+    more.className = "home-preview-empty";
+    more.textContent = "und " + (openItems.length-4) + " weitere Artikel …";
+    list.appendChild(more);
+  }
+}
+
+function renderHomeRecipePreview() {
+  var count = document.getElementById("homeRecipeCount");
+  var list = document.getElementById("homeRecipePreview");
+  if (!count || !list) return;
+  count.textContent = recipes.length + (recipes.length === 1 ? " gespeichertes Rezept" : " gespeicherte Rezepte");
+  list.innerHTML = "";
+  if (!recipes.length) {
+    var empty = document.createElement("div");
+    empty.className = "home-preview-empty";
+    empty.textContent = "Legt eure ersten Lieblingsrezepte an.";
+    list.appendChild(empty);
+    return;
+  }
+  recipes.slice(0,3).forEach(function(recipe) {
+    var row = document.createElement("div");
+    row.className = "home-preview-row";
+    var name = document.createElement("span");
+    name.textContent = recipe.name || "Rezept ohne Namen";
+    var favorite = document.createElement("span");
+    favorite.textContent = recipe.favorit ? "★ Favorit" : "Rezept";
+    row.appendChild(name);
+    row.appendChild(favorite);
+    list.appendChild(row);
+  });
+  if (recipes.length > 3) {
+    var more = document.createElement("div");
+    more.className = "home-preview-empty";
+    more.textContent = "und " + (recipes.length-3) + " weitere Rezepte …";
+    list.appendChild(more);
+  }
+}
+
 function renderShoppingList() {
+  renderHomeShoppingPreview();
   var container = document.getElementById("shoppingList");
   if (!container) return;
   container.innerHTML = "";
