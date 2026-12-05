@@ -2351,10 +2351,10 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   #start .meal-foot{margin-top:auto!important;font-size:9px!important}
   #start>.home-section-heading-lower:nth-of-type(3){grid-column:1/-1!important;grid-row:4!important;margin:0!important;align-self:end!important}
   #start>.home-vehicles{grid-column:1/-1!important;grid-row:5!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;height:100%!important;min-height:0!important;overflow:hidden!important}
-  #start .home-vehicles>.vehicle-tile{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:0!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;border-radius:13px!important}
-  #start .home-vehicles .vehicle-photo{width:34%!important;min-width:34%!important;height:100%!important;min-height:0!important;overflow:hidden!important}
-  #start .home-vehicles .vehicle-photo img{width:100%!important;height:100%!important;object-fit:cover!important}
-  #start .home-vehicles .vehicle-tile-body{flex:1 1 auto!important;min-width:0!important;padding:7px 9px!important;overflow:hidden!important}
+  #start .home-vehicles>.vehicle-tile{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;height:100%!important;min-height:0!important;padding:0!important;overflow:hidden!important;border-radius:13px!important}
+  #start .home-vehicles .vehicle-photo{width:100%!important;min-width:0!important;height:72px!important;min-height:72px!important;flex:0 0 72px!important;overflow:hidden!important;background:#f3f1eb!important}
+  #start .home-vehicles .vehicle-photo img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:4px 12px!important}
+  #start .home-vehicles .vehicle-tile-body{flex:1 1 auto!important;width:100%!important;min-width:0!important;padding:7px 10px!important;overflow:hidden!important}
   #start .home-vehicles .vehicle-tile-head{margin:0 0 4px!important}
   #start .home-vehicles .vehicle-tile-head h3{font-size:12px!important;margin:0!important}
   #start .home-vehicles .vehicle-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important}
@@ -5577,7 +5577,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=13", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=14", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
