@@ -889,6 +889,245 @@ a { color:#655B50; overflow-wrap:anywhere; }
   .calendar-navigation strong { font-size:13px; }
   .calendar-navigation button { padding:7px 9px; }
 }
+
+/* ORGANIC EDITORIAL · GLOBALER APP-RAHMEN */
+:root {
+  --sand:#f3f0e8;
+  --text:#28362f;
+  --muted:#7d847b;
+  --blue:#dfe8e8;
+  --green:#dfe5d8;
+  --pink:#f0e2d9;
+  --yellow:#f0e2d9;
+  --purple:#eef1e9;
+  --petrol:#fbfaf6;
+}
+html { background:var(--sand); }
+body {
+  padding:0 0 36px;
+  background:var(--sand);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header {
+  margin:0 0 22px 244px;
+  padding:20px clamp(22px,4vw,62px) 12px;
+  background:rgba(243,240,232,.96);
+  border-bottom:1px solid #e6e3da;
+}
+.brand-icon {
+  border-radius:14px;
+  background:#dfe5d8;
+  color:#344b3d;
+  box-shadow:none;
+}
+h1 {
+  font:500 27px/1.1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+  color:#28362f;
+}
+.subtitle { color:#7d847b; }
+.clock { font:500 30px Georgia,"Times New Roman",serif; color:#344b3d; }
+.weather { color:#7d847b; font-size:12px; }
+.home-button {
+  background:#e7e9df;
+  color:#344b3d;
+  box-shadow:none;
+}
+#appView {
+  max-width:1440px;
+  margin:0 auto 0 244px;
+  padding:0 clamp(22px,4vw,62px) 56px;
+}
+.account-line {
+  color:#7d847b;
+  border-bottom:1px solid #e6e3da;
+  padding:0 0 12px;
+  margin-bottom:22px;
+}
+.card,
+.calendar-card,
+.login-card {
+  background:#fbfaf6;
+  border:1px solid rgba(57,72,59,.055);
+  border-radius:22px;
+  box-shadow:0 12px 32px rgba(48,61,51,.06);
+  color:#28362f;
+}
+.card { padding:20px; }
+.blue,.green,.pink,.yellow,.purple,
+.meal-card,.meal-editor,.recipe-panel,
+.tasks-card,.shopping-card,.calendar-card,
+.solar-card,.solar-home-card,.charger-advisor-card {
+  background:#fbfaf6;
+}
+.meal-card,.meal-editor { background:#f0e2d9; }
+.shopping-card,.tasks-card { background:#eef1e9; }
+.solar-home-card,.solar-card { background:#dfe8e8; }
+.charger-advisor-card { background:#eef1e9; }
+.card-label {
+  color:#7a8579;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+h2,.calendar-topline h2,.section-head h2 {
+  color:#28362f;
+  font:500 22px/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+}
+.card-footer,.calendar-note,.calendar-status,
+.meal-selection,.subtitle { color:#7d847b; }
+p { color:#626f64; }
+a { color:#647861; }
+.action-btn {
+  border:1px solid #dfe5d8;
+  border-radius:12px;
+  background:#e7e9df;
+  color:#344b3d;
+  font-weight:650;
+  box-shadow:none;
+}
+.action-btn.primary { background:#dfe5d8; }
+.action-btn.danger { background:#f0e2d9; }
+.action-btn:disabled { opacity:.48; }
+input,textarea,select {
+  border:1px solid #dedfd6;
+  border-radius:11px;
+  background:#fffefa;
+  color:#28362f;
+}
+nav#mainNav {
+  position:fixed;
+  z-index:40;
+  left:0;top:0;bottom:0;right:auto;
+  width:244px;max-width:none;
+  margin:0;
+  padding:30px 18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  gap:6px;
+  border:0;
+  border-radius:0;
+  background:#344b3d;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+nav#mainNav::before {
+  content:"✳  FAMILIENZENTRALE";
+  display:block;
+  color:#f6f4ed;
+  font:600 14px Georgia,"Times New Roman",serif;
+  letter-spacing:.03em;
+  padding:7px 10px 28px;
+  margin-bottom:10px;
+  border-bottom:1px solid #536858;
+}
+nav#mainNav button {
+  flex:0 0 auto;
+  width:100%;
+  min-width:0;
+  text-align:left;
+  text-align-last:left;
+  border:0;
+  border-radius:12px;
+  padding:12px 13px;
+  background:transparent;
+  color:#d9e0d7;
+  font-size:13px;
+  font-weight:550;
+}
+nav#mainNav button.active,
+nav#mainNav button:hover {
+  background:#506657;
+  color:#fff;
+  box-shadow:none;
+}
+nav#mainNav button:active { transform:none; }
+.meal-day { background:#ffffff9c; }
+.meal-day.today { outline:2px solid #9aa88f; }
+.meal-badge { background:#f8eee8; color:#8e6655; }
+.week-nav-button,.calendar-navigation button,
+.calendar-view-switch button,.calendar-tab,.tasks-tab {
+  background:#e7e9df;
+  color:#344b3d;
+}
+.calendar-tab.active,.tasks-tab.active {
+  background:#fbfaf6;
+  outline:1px solid #9aa88f;
+}
+.calendar-event,.home-calendar-event,
+.task-line,.task-home-row,.task-card,
+.shopping-form,.recipe-item,.meal-day,
+.calendar-week-row,.calendar-event-item {
+  border-color:#e6e3da;
+}
+.recipe-filter { background:#e7e9df; color:#344b3d; }
+.recipe-filter.active { background:#fbfaf6; }
+.vehicle-tile { background:#fffefa; }
+.solar-metric,.solar-home-value,
+.charger-advisor-metric,.charger-advisor-recommendation {
+  background:#ffffffa8;
+}
+.login-wrap { margin:50px auto; }
+@media(max-width:900px) {
+  header { margin-left:210px; padding-left:22px; padding-right:22px; }
+  #appView { margin-left:210px; padding-left:22px; padding-right:22px; }
+  nav#mainNav { width:210px; padding-left:14px; padding-right:14px; }
+}
+@media(max-width:600px) {
+  body { padding:0 0 86px; }
+  header {
+    margin:0 0 17px;
+    padding:12px 14px;
+    align-items:center;
+    position:sticky;
+    top:0;
+    border-bottom:1px solid #e6e3da;
+  }
+  .brand { gap:9px; }
+  .brand-icon { width:38px;height:38px;font-size:21px; }
+  h1 { font-size:19px; }
+  .subtitle { font-size:10px; }
+  .clock { font-size:22px; }
+  .weather { font-size:10px; }
+  #appView {
+    margin:0;
+    padding:0 12px 26px;
+  }
+  nav#mainNav {
+    left:6px;right:6px;top:auto;bottom:6px;
+    width:auto;height:auto;
+    padding:6px;
+    display:flex;
+    flex-direction:row;
+    justify-content:space-around;
+    align-items:stretch;
+    gap:2px;
+    border:1px solid #536858;
+    border-radius:18px;
+    background:#344b3d;
+    box-shadow:0 8px 24px rgba(40,54,47,.18);
+  }
+  nav#mainNav::before { display:none; }
+  nav#mainNav button {
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    padding:10px 2px;
+    text-align:center;
+    text-align-last:center;
+    color:#d9e0d7;
+    font-size:10px;
+    line-height:1.2;
+    border-radius:12px;
+  }
+  nav#mainNav button.active { background:#506657; color:#fff; }
+  .account-line { font-size:11px; margin-bottom:14px; }
+  .card,.calendar-card { border-radius:18px; }
+}
+
 </style>
 </head>
 
@@ -896,7 +1135,7 @@ a { color:#655B50; overflow-wrap:anywhere; }
 
 <header>
   <div class="brand">
-    <div class="brand-icon">❤️</div>
+    <div class="brand-icon">✳</div>
     <div>
       <h1>Unsere Familienzentrale</h1>
       <div class="subtitle" id="date">Willkommen bei uns zu Hause</div>
