@@ -4449,67 +4449,31 @@ function taskSection(title,items) {
   return section;
 }
 
+function displayTaskAssignee(value) {
+  if (value === "Papa") return "Andy";
+  if (value === "Mama") return "Anne";
+  return value || "Gemeinsam";
+}
+
 function createTaskCard(task) {
-  var card = document.createElement("div");
-  var today = localDateString(new Date());
-  card.className = "task-card" + (task.faellig_am < today ? " overdue" : "");
-  var main = document.createElement("div");
-  main.className = "task-card-main";
-  var title = document.createElement("div");
-  title.className = "task-card-title";
-  title.textContent = task.titel;
-  main.appendChild(title);
-  var meta = document.createElement("div");
-  meta.className = "task-card-meta";
-  var dueText = task.faellig_am < today ? "Überfällig seit " : "Fällig: ";
-  meta.textContent = task.zustaendig + " · " + dueText + taskDateLabel(task.faellig_am) +
-    (task.wiederholung === "intervall" ? " · Alle " + task.intervall_anzahl + " " +
-      (task.intervall_einheit === "tage" ? "Tag(e)" : task.intervall_einheit === "wochen" ? "Woche(n)" : "Monat(e)") : " · Einmalig");
+  var card=document.createElement("div");var today=localDateString(new Date());
+  card.className="task-card"+(task.faellig_am<today?" overdue":"");
+  var main=document.createElement("div");main.className="task-card-main";
+  var title=document.createElement("div");title.className="task-card-title";title.textContent=task.titel;main.appendChild(title);
+  var meta=document.createElement("div");meta.className="task-card-meta";
+  var dueText=task.faellig_am<today?"Überfällig seit ":"Fällig: ";
+  meta.textContent=displayTaskAssignee(task.zustaendig)+" · "+dueText+taskDateLabel(task.faellig_am)+
+    (task.wiederholung==="intervall"?" · Alle "+task.intervall_anzahl+" "+
+      (task.intervall_einheit==="tage"?"Tag(e)":task.intervall_einheit==="wochen"?"Woche(n)":"Monat(e)"):" · Einmalig");
   main.appendChild(meta);
-  if (task.beschreibung) {
-    var desc = document.createElement("div");
-    desc.className = "task-card-description";
-    desc.textContent = task.beschreibung;
-    main.appendChild(desc);
-  }
-  var actions = document.createElement("div");
-  actions.className = "task-card-actions";
-  if (task.aktiv) {
-    var done = document.createElement("button");
-    done.className = "task-done";
-    done.type = "button";
-    done.textContent = "✓ Erledigt";
-    done.addEventListener("click",function() { completeTask(task); });
-    actions.appendChild(done);
-  } else {
-    var resume = document.createElement("button");
-    resume.type = "button";
-    resume.textContent = "▶ Fortsetzen";
-    resume.addEventListener("click",function() { updateTask(task.id,{aktiv:true}); });
-    actions.appendChild(resume);
-  }
-  var edit = document.createElement("button");
-  edit.type = "button";
-  edit.textContent = "✏️ Bearbeiten";
-  edit.addEventListener("click",function() { editTask(task); });
-  actions.appendChild(edit);
-  if (task.aktiv) {
-    var pause = document.createElement("button");
-    pause.className = "task-archive";
-    pause.type = "button";
-    pause.textContent = "Ⅱ Pausieren";
-    pause.addEventListener("click",function() { updateTask(task.id,{aktiv:false}); });
-    actions.appendChild(pause);
-  }
-  var remove = document.createElement("button");
-  remove.className = "task-delete";
-  remove.type = "button";
-  remove.textContent = "🗑️ Löschen";
-  remove.addEventListener("click",function() { deleteTask(task); });
-  actions.appendChild(remove);
-  main.appendChild(actions);
-  card.appendChild(main);
-  return card;
+  if(task.beschreibung){var desc=document.createElement("div");desc.className="task-card-description";desc.textContent=task.beschreibung;main.appendChild(desc);}
+  var actions=document.createElement("div");actions.className="task-card-actions";
+  if(task.aktiv){var done=document.createElement("button");done.className="task-done";done.type="button";done.textContent="✓ Erledigt";done.addEventListener("click",function(){completeTask(task);});actions.appendChild(done);}
+  else{var resume=document.createElement("button");resume.type="button";resume.textContent="▶ Fortsetzen";resume.addEventListener("click",function(){updateTask(task.id,{aktiv:true});});actions.appendChild(resume);}
+  var edit=document.createElement("button");edit.type="button";edit.textContent="✏️ Bearbeiten";edit.addEventListener("click",function(){editTask(task);});actions.appendChild(edit);
+  if(task.aktiv){var pause=document.createElement("button");pause.className="task-archive";pause.type="button";pause.textContent="Ⅱ Pausieren";pause.addEventListener("click",function(){updateTask(task.id,{aktiv:false});});actions.appendChild(pause);}
+  var remove=document.createElement("button");remove.className="task-delete";remove.type="button";remove.textContent="🗑️ Löschen";remove.addEventListener("click",function(){deleteTask(task);});actions.appendChild(remove);
+  main.appendChild(actions);card.appendChild(main);return card;
 }
 
 function renderTasks() {
@@ -4543,7 +4507,7 @@ function renderTasks() {
       var item = document.createElement("div");
       item.className = "task-history-item";
       var date = new Date(entry.erledigt_am);
-      item.textContent = "✓ " + entry.aufgabe_titel + " · " + entry.zustaendig +
+      item.textContent = "✓ " + entry.aufgabe_titel + " · " + displayTaskAssignee(entry.zustaendig) +
         " · erledigt am " + date.toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"});
       historyList.appendChild(item);
     });
