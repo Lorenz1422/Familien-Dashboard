@@ -2295,7 +2295,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 /* iPad quer: komplette Familien-Übersicht ohne vertikales Scrollen */
 @media screen and (pointer:coarse) and (min-width:700px) and (max-width:1400px) and (min-height:600px) and (orientation:landscape){
-  html:not(.logged-out),body:not(.logged-out){height:100%!important;min-height:0!important;overflow:hidden!important}
+  html.dashboard-active,body.dashboard-active{height:100%!important;min-height:0!important;overflow:hidden!important}
   nav#mainNav{width:158px!important;min-width:158px!important;padding:12px 8px!important}
   #appView{
     position:relative!important;
@@ -2382,16 +2382,6 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 
 
-/* Im ausgeloggten Zustand Navigation und Dashboard ausblenden.
-   Login-Eingabefelder bleiben im nativen iOS-Standardverhalten. */
-body.logged-out nav#mainNav,
-body.logged-out nav#mainNav:not(.hidden){
-  display:none!important;
-  visibility:hidden!important;
-  pointer-events:none!important;
-}
-body.logged-out #appView{display:none!important;}
-
 </style>
 </head>
 
@@ -2409,7 +2399,7 @@ body.logged-out #appView{display:none!important;}
       <label for="email">E-Mail-Adresse</label>
       <input id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <label for="password">Passwort</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <input id="password" type="password" autocomplete="current-password" required>
       <button class="action-btn primary" id="loginButton" type="submit">Anmelden</button>
     </form>
     <div id="loginStatus" class="status" aria-live="polite"></div>
@@ -2905,16 +2895,16 @@ function loadWeather() {
 
 /* ANMELDUNG UND FAMILIENZUGRIFF */
 function showLoggedOut() {
-  document.documentElement.classList.add("logged-out");
-  document.body.classList.add("logged-out");
+  document.documentElement.classList.remove("dashboard-active");
+  document.body.classList.remove("dashboard-active");
   document.getElementById("loginView").classList.remove("hidden");
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("mainNav").classList.add("hidden");
 }
 
 function showLoggedIn() {
-  document.documentElement.classList.remove("logged-out");
-  document.body.classList.remove("logged-out");
+  document.documentElement.classList.add("dashboard-active");
+  document.body.classList.add("dashboard-active");
   document.getElementById("loginView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   document.getElementById("mainNav").classList.remove("hidden");
