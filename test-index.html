@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f0e8">
+<title>Familienzentrale – Organic Editorial Preview</title>
+<style>
+:root{--paper:#f3f0e8;--surface:#fbfaf6;--ink:#28362f;--muted:#7d847b;--forest:#344b3d;--sage:#dfe5d8;--sage2:#eef1e9;--clay:#bd8068;--clay-pale:#f0e2d9;--blue:#dfe8e8;--line:#e6e3da;--shadow:0 12px 32px rgba(48,61,51,.06);--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+.sidebar{background:var(--forest);color:#f6f4ed;padding:30px 20px;display:flex;flex-direction:column;gap:34px}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.brand-mark{width:39px;height:39px;border-radius:14px;background:#dce4d5;color:var(--forest);display:grid;place-items:center;font-size:20px}.brand strong{display:block;font:600 16px Georgia,serif;letter-spacing:.01em}.brand small{color:#c5d0c4;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.nav-label{color:#aebcaf;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d9e0d7;text-align:left;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;cursor:pointer}.nav button.active,.nav button:hover{background:#506657;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;border-top:1px solid #536858;padding:18px 8px 0;color:#c5d0c4;font-size:12px}
+main{max-width:1440px;width:100%;margin:0 auto;padding:34px clamp(22px,4vw,62px) 60px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;color:var(--muted);font-size:12px;letter-spacing:.04em}.crumb{display:flex;align-items:center;gap:9px}.avatar{width:38px;height:38px;border-radius:50%;background:#e6d8ca;display:grid;place-items:center;color:#725b4d;font-weight:650}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:30px}.eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#71806f;font-weight:700;margin-bottom:12px}.hero h1{font:500 clamp(32px,4vw,51px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.035em;margin:0 0 10px}.hero p{margin:0;color:var(--muted);font-size:14px}.date-pill{background:#e7e9df;border-radius:999px;padding:10px 15px;color:#586b59;font-size:12px;white-space:nowrap}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:27px 0 13px}.section-head h2{font:500 22px Georgia,serif;margin:0}.section-head a{color:#71806f;text-decoration:none;font-size:12px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:15px}.card{background:var(--surface);border:1px solid rgba(57,72,59,.055);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0}.card-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7a8579;font-weight:700}.card-title{font:500 20px Georgia,serif;margin:7px 0 14px}.calendar{grid-row:span 2}.event{display:grid;grid-template-columns:48px 4px 1fr auto;gap:11px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.event:first-of-type{border-top:0}.time{font-size:12px;color:#81877e}.event-bar{height:34px;border-radius:8px;background:#9aa88f}.event:nth-of-type(3) .event-bar{background:var(--clay)}.event:nth-of-type(4) .event-bar{background:#91a9ad}.event strong{font-size:13px;font-weight:650;display:block}.event small{font-size:11px;color:var(--muted)}
+.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}.task:first-of-type{border-top:0}.check{width:18px;height:18px;border:1.5px solid #b8c2b1;border-radius:6px;flex:none}.task small{margin-left:auto;color:var(--muted);font-size:10px}
+.meal{background:var(--clay-pale);display:flex;flex-direction:column;justify-content:space-between;min-height:175px}.meal .card-label{color:#8e6655}.meal h3{font:500 23px Georgia,serif;margin:10px 0 5px;color:#4a3b33}.meal p{color:#80685b;font-size:12px;margin:0}.meal-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:#8e6655;font-size:11px}
+.shopping{background:var(--sage2)}.shopping .card-title{margin-bottom:6px}.shopping-count{font:500 34px Georgia,serif;color:#50654f}.shopping p{font-size:11px;color:#7b8478;margin:0}
+.vehicle-wrap{display:grid;grid-template-columns:1fr 1fr;gap:15px}.vehicle{padding:0;overflow:hidden}.vehicle-art{height:120px;background:linear-gradient(145deg,#e7e8e1,#d7ddd4);display:flex;align-items:center;justify-content:center;position:relative}.vehicle-art.superb{background:linear-gradient(145deg,#e7e7e4,#d6d9d7)}.car{width:88%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 6px rgba(40,50,43,.12));font-size:12px;color:#67736b;text-align:center;padding-top:48px}.vehicle-body{padding:17px 19px 19px}.vehicle-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.vehicle h3{font:500 19px Georgia,serif;margin:5px 0 2px}.vehicle-sub{font-size:10px;color:var(--muted)}.status{font-size:10px;border-radius:99px;background:#e4eadf;color:#52684f;padding:6px 9px;white-space:nowrap}.status.wait{background:#f1e7df;color:#8a654f}.vehicle-info{border-top:1px solid var(--line);margin-top:13px;padding-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vehicle-info strong{font-size:13px}.vehicle-info small{display:block;color:var(--muted);font-size:10px}.mini-link{color:#647861;font-size:11px;text-decoration:none}
+.home-status{background:var(--blue);display:flex;align-items:center;justify-content:space-between;gap:18px}.home-stat{display:flex;align-items:center;gap:10px}.sun{width:37px;height:37px;border-radius:13px;background:#f4f2e9;display:grid;place-items:center}.home-stat strong{font:500 21px Georgia,serif;display:block}.home-stat small{font-size:10px;color:#71807c}.home-divider{height:34px;width:1px;background:#cbd8d7}
+.footer{margin-top:26px;color:#9a9d92;font-size:10px;text-align:center}
+@media(max-width:900px){.shell{grid-template-columns:78px minmax(0,1fr)}.sidebar{padding:24px 12px;align-items:center}.brand{padding:0}.brand-copy,.nav-label,.nav button span:not(.ico),.side-note{display:none}.nav{width:100%}.nav button{justify-content:center;padding:12px 8px}.nav .ico{font-size:19px}.grid{grid-template-columns:1fr 1fr}.calendar{grid-row:span 2}.vehicle-wrap{grid-column:1/-1}.home-status{grid-column:1/-1}}
+@media(max-width:620px){.shell{display:block;padding-bottom:72px}.sidebar{position:fixed;z-index:5;bottom:0;left:0;right:0;height:66px;padding:7px 10px;display:block}.brand,.nav-label,.side-note{display:none}.nav{display:flex;justify-content:space-around;gap:0}.nav button{display:flex;flex-direction:column;gap:2px;padding:5px 4px;font-size:9px}.nav button span:not(.ico){display:block!important}.nav .ico{font-size:17px}.nav button:nth-child(n+6){display:none}main{padding:22px 16px 30px}.topline{margin-bottom:23px}.hero{display:block;margin-bottom:22px}.date-pill{display:inline-block;margin-top:15px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{padding:15px;border-radius:18px}.calendar{grid-column:1/-1;grid-row:auto}.calendar .card-title{margin-bottom:8px}.event{grid-template-columns:42px 3px 1fr auto;gap:8px;padding:10px 0}.event strong{font-size:12px}.meal{min-height:165px}.meal h3{font-size:19px}.vehicle-wrap{grid-column:1/-1;gap:10px}.vehicle-art{height:86px}.vehicle-body{padding:13px}.vehicle h3{font-size:16px}.status{font-size:9px;padding:5px 7px}.vehicle-info{align-items:flex-start;flex-direction:column}.home-status{grid-column:1/-1}.section-head h2{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">✳</div><div class="brand-copy"><strong>Familienzentrale</strong><small>Everyday, together</small></div></div>
+ <div><div class="nav-label">Unser Alltag</div><nav class="nav">
+  <button class="active"><span class="ico">⌂</span><span>Übersicht</span></button>
+  <button><span class="ico">▦</span><span>Kalender</span></button>
+  <button><span class="ico">✓</span><span>Aufgaben</span></button>
+  <button><span class="ico">⌑</span><span>Einkauf</span></button>
+  <button><span class="ico">♨</span><span>Rezepte</span></button>
+  <button><span class="ico">↗</span><span>Fahrzeuge</span></button>
+  <button><span class="ico">⋯</span><span>Mehr</span></button>
+ </nav></div>
+ <div class="side-note">Ein guter Tag beginnt<br>mit einem guten Überblick.</div>
+</aside>
+<main>
+ <div class="topline"><div class="crumb">FAMILIENZENTRALE <span>·</span> ÜBERSICHT</div><div class="avatar">L</div></div>
+ <section class="hero"><div><div class="eyebrow">SAMSTAG · ZUHAUSE</div><h1>Guten Morgen,<br>Familie Lorenz.</h1><p>Alles Wichtige für euren Tag an einem Ort.</p></div><div class="date-pill">05. Dezember 2026&nbsp; · &nbsp;☀ 8°</div></section>
+ <div class="section-head"><h2>Heute bei uns</h2><a href="#">Alle Termine ↗</a></div>
+ <section class="grid">
+  <article class="card calendar"><div class="card-label">Euer Tag im Überblick</div><div class="card-title">Was heute ansteht</div>
+   <div class="event"><div class="time">09:00</div><div class="event-bar"></div><div><strong>Familienzeit</strong><small>Gemeinsam unterwegs</small></div><span>↗</span></div>
+   <div class="event"><div class="time">11:30</div><div class="event-bar"></div><div><strong>Einkauf erledigen</strong><small>Wochenende vorbereiten</small></div><span>↗</span></div>
+   <div class="event"><div class="time">15:00</div><div class="event-bar"></div><div><strong>Freie Zeit</strong><small>Ein Moment für euch</small></div><span>↗</span></div>
+  </article>
+  <article class="card"><div class="card-label">Gemeinsam schaffen</div><div class="card-title">Kleine Aufgaben</div>
+   <div class="task"><span class="check"></span><span>Wäsche aufhängen</span><small>Anne</small></div><div class="task"><span class="check"></span><span>Einkauf prüfen</span><small>Andy</small></div><div class="task"><span class="check"></span><span>Spielzeug sortieren</span><small>Gemeinsam</small></div><a class="mini-link" href="#">Alle Aufgaben ansehen →</a>
+  </article>
+  <article class="card meal"><div><div class="card-label">Aus eurer Küche</div><h3>Was gibt’s heute?</h3><p>Einfach gut zusammen essen.</p></div><div class="meal-foot"><span>Essensplan öffnen</span><span>↗</span></div></article>
+  <article class="card shopping"><div class="card-label">Gut vorbereitet</div><div class="card-title">Einkaufsliste</div><div class="shopping-count">5 <span style="font:12px sans-serif">Artikel offen</span></div><p>Alles im Blick für den nächsten Einkauf.</p></article>
+  <article class="card"><div class="card-label">Ideen für später</div><div class="card-title">Eure Rezepte</div><p style="color:var(--muted);font-size:12px;margin:0 0 14px">Lieblingsgerichte und neue Inspiration an einem Ort.</p><a class="mini-link" href="#">Rezepte entdecken →</a></article>
+ </section>
+ <div class="section-head"><h2>Unterwegs & zuhause</h2><a href="#">Fahrzeuge ansehen ↗</a></div>
+ <section class="vehicle-wrap">
+  <article class="card vehicle"><div class="vehicle-art"><div class="car">ELROQ · GRAPHITGRAU METALLIC</div></div><div class="vehicle-body"><div class="vehicle-top"><div><div class="card-label">Elektro · 85x Sportline</div><h3>Škoda Elroq</h3><div class="vehicle-sub">Dunkelgrau Metallic</div></div><span class="status">Ladeberater</span></div><div class="vehicle-info"><div><strong>PV-Laden prüfen</strong><small>Empfehlung direkt beim Fahrzeug</small></div><a class="mini-link" href="#">Details →</a></div></div></article>
+  <article class="card vehicle"><div class="vehicle-art superb"><div class="car">SUPERB · STAHLGRAU UNI</div></div><div class="vehicle-body"><div class="vehicle-top"><div><div class="card-label">Diesel · Combi</div><h3>Škoda Superb</h3><div class="vehicle-sub">Stahlgrau Uni</div></div><span class="status wait">Tankstatus</span></div><div class="vehicle-info"><div><strong>Tankempfehlung ab 200 km</strong><small>Dieselpreise in der Umgebung</small></div><a class="mini-link" href="#">Details →</a></div></div></article>
+ </section>
+ <div class="section-head"><h2>Unser Zuhause</h2><a href="#">Details ↗</a></div>
+ <section class="card home-status">
+  <div class="home-stat"><div class="sun">☼</div><div><strong>— kWh</strong><small>Ertrag heute</small></div></div><div class="home-divider"></div><div class="home-stat"><div class="sun">◉</div><div><strong>— %</strong><small>Speicherladung</small></div></div><div class="card-label">PV kompakt</div>
+ </section>
+ <div class="footer">FAMILIENZENTRALE · EVERYDAY, TOGETHER</div>
+</main></div>
+<script>
+document.querySelectorAll('.nav button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));button.classList.add('active')}));
+</script>
+</body></html>
