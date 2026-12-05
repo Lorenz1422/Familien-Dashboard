@@ -2382,6 +2382,29 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 
 
+/* iPadOS PWA: im Login keine feste Viewport-Höhe und kein overflow:hidden.
+   Die Dashboard-Landscape-Regel darf das Öffnen der Bildschirmtastatur nicht blockieren. */
+html.logged-out,body.logged-out{
+  height:auto!important;
+  min-height:100%!important;
+  overflow:visible!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+body.logged-out #loginView:not(.hidden){
+  display:flex!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  min-height:100vh!important;
+  height:auto!important;
+  overflow:visible!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  padding:24px 16px 48px!important;
+  box-sizing:border-box!important;
+}
 /* Im ausgeloggten Zustand alte Landscape-Regeln neutralisieren,
    aber die Login-Maske selbst wieder vollständig im nativen Dokumentfluss lassen. */
 body.logged-out nav#mainNav,
@@ -5583,11 +5606,11 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=8", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=9", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
-          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v8")) {
+          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v9")) {
             sessionStorage.setItem("familienzentrale-sw-reloaded-v4","1");
             window.location.reload();
           }
