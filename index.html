@@ -1419,6 +1419,15 @@ nav#mainNav button:active { transform:none; }
   .shopping-item { align-items:flex-start; }
   .shopping-item-actions { flex-shrink:0; }
 }
+
+/* Listenstruktur: Kategorie, Artikel und Status */
+.shopping-category { padding:13px 0; border-bottom:1px solid #e8e9e1; }
+.shopping-category h3 { margin:0 0 9px; color:#718071; font-size:11px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.shopping-item-main { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.shopping-item.done .shopping-item-name { color:#9aa195; text-decoration:line-through; }
+.shopping-item-actions button { min-width:32px; min-height:32px; }
+.solar-status.error { background:#f5ece7; border-color:#eadbd2; color:#96584d; }
+.tasks-tab { cursor:pointer; }
 </style>
 </head>
 
