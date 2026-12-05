@@ -2309,7 +2309,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   #start.page.active{
     display:grid!important;
     grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-    grid-template-rows:58px 25px minmax(0,1.3fr) 24px minmax(0,1fr) 12px 22px 58px!important;
+    grid-template-rows:82px 25px minmax(0,1.3fr) 24px minmax(0,1fr) 12px 22px 58px!important;
     gap:6px 10px!important;
     width:100%!important;height:100%!important;min-height:0!important;
     overflow:hidden!important;align-content:stretch!important;
@@ -5587,7 +5587,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=17", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=18", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
