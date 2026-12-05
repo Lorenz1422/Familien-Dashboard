@@ -12,16 +12,10 @@
   "theme_color": "#F7F3E7",
   "icons": [
     {
-      "src": "./icons/icon-192.png?v=5",
-      "sizes": "192x192",
+      "src": "./icons/icon-512.png?v=6",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icons/icon-512.png?v=5",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
     }
   ]
 }
