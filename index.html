@@ -2936,7 +2936,13 @@ function renderSolarDashboard() {
 /* WOCHEN-NAVIGATION */
 function changeDisplayedWeek(direction) {
   displayedWeekStart.setDate(displayedWeekStart.getDate() + direction * 7);
-  renderMealPlannerWeek();
+  var dateInput=document.getElementById("mealDate");
+  if(dateInput) {
+    dateInput.value=localDateString(displayedWeekStart);
+    loadMealEditor();
+  } else {
+    renderMealPlannerWeek();
+  }
 }
 
 /* WOCHENANSICHT */
