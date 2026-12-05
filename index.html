@@ -1991,6 +1991,22 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
  .home-vehicles .vehicle-photo{height:160px;}
  .dashboard.editorial-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+/* Kompakte Kontokachel unter der PV-Anlage */
+.home-account-tile{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:9px;padding:8px 12px;border:1px solid rgba(57,72,59,.07);border-radius:13px;background:var(--surface);color:var(--muted);font-size:10px;box-shadow:0 3px 12px rgba(40,55,42,.035)}
+.home-account-tile #accountEmail{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-account-tile .action-btn{flex:none;padding:6px 10px;font-size:10px;border-radius:9px;background:#e8e9df;color:#536354;border:1px solid #dfe2d7}
+/* Begrüßung und Uhrzeit auf einer gemeinsamen Zeile */
+.home-hero{align-items:center;gap:20px}
+.home-hero-copy{min-width:0;flex:1}
+.home-hero h2{max-width:100%;font-size:clamp(28px,3.3vw,43px);line-height:1.08}
+.home-hero-side{flex-direction:row;align-items:center;justify-content:flex-end;gap:12px}
+.home-clock{font-size:clamp(24px,2.7vw,34px);white-space:nowrap}
+.home-button{order:2}
+.home-date-pill{order:3;margin-top:0;padding:8px 11px;font-size:10px}
+@media(max-width:760px){.home-hero{align-items:flex-start;gap:12px}.home-hero-copy{flex:1 1 auto}.home-hero h2{font-size:clamp(25px,6vw,34px)}.home-hero-side{flex-wrap:wrap;gap:8px}.home-clock{font-size:23px}.home-date-pill{display:none}.home-button{width:34px;height:34px}}
+@media(max-width:480px){.home-hero{gap:8px}.home-hero-side{gap:6px}.home-clock{font-size:20px}.home-button{width:31px;height:31px;font-size:14px}.home-hero h2{font-size:25px}}
+
 </style>
 </head>
 
@@ -2038,6 +2054,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 <div class="vehicle-data-foot" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
 <div class="home-section-heading home-section-heading-lower"><h2>Unser Zuhause</h2><span>Photovoltaik kompakt</span></div>
 <article class="card home-pv-card"><div class="home-pv-stat"><div class="home-pv-icon">☀</div><div><strong id="homeSolarToday">–</strong><small>Ertrag heute</small></div></div><div class="home-pv-divider"></div><div class="home-pv-stat"><div class="home-pv-icon">◉</div><div><strong id="homeSolarBattery">–</strong><small>Speicher-Ladestand</small></div></div><div class="home-pv-updated" id="homeSolarUpdated">PV-Daten werden geladen …</div></article>
+<div class="home-account-tile"><span id="accountEmail">Angemeldet</span><button class="action-btn" id="logoutButton" type="button">Abmelden</button></div>
 </section>
   <!-- ESSENSPLAN UND REZEPTE -->
   <section id="essen" class="page">
@@ -2344,7 +2361,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   <button id="navEssen" onclick="showPage('essen',this)"><span class="nav-ico">♨</span><span>Essen & Rezepte</span></button>
 
   <div class="nav-side-note">Ein guter Tag beginnt<br>mit einem guten Überblick.</div>
-  <div class="account-line nav-account-line"><span id="accountEmail">Angemeldet</span><button class="action-btn" id="logoutButton" type="button">Abmelden</button></div>
+  
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2426,7 +2443,7 @@ function updateClock() {
   if (homeDate) homeDate.textContent = now.toLocaleDateString("de-DE",{day:"2-digit",month:"long",year:"numeric"});
   var greeting = hour < 10 ? "Guten Morgen," : hour < 18 ? "Servus," : hour < 22 ? "Guten Abend," : "Gute Nacht,";
   var greetingElement = document.getElementById("homeGreeting");
-  if (greetingElement) greetingElement.innerHTML = greeting + "<br>Familie Lorenz.";
+  if (greetingElement) greetingElement.textContent = greeting + " Familie Lorenz.";
   var clockElement = document.getElementById("clock");
   if (clockElement) clockElement.textContent = now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
 }
