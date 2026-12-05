@@ -1159,6 +1159,250 @@ nav#mainNav button:active { transform:none; }
 .home-preview-row span:last-child { color:#7d847b; font-size:11px; white-space:nowrap; }
 .home-preview-empty { color:#7d847b; font-size:12px; padding:8px 0; }
 .home-preview-list + .action-btn { margin-top:2px; }
+
+
+/* SUBPAGES · ORGANIC EDITORIAL CONSISTENCY */
+.page { min-width:0; }
+.page > .card,
+.page > .calendar-card,
+.page > .recipe-detail {
+  background:#fbfaf6;
+  border:1px solid #e6e3da;
+  border-radius:22px;
+  box-shadow:0 12px 32px rgba(48,61,51,.055);
+  color:#34443a;
+}
+.page .card-label {
+  color:#7d897d;
+  font-size:10px;
+  letter-spacing:.15em;
+  font-weight:700;
+}
+.page h2 {
+  color:#28362f;
+  font:500 25px/1.2 Georgia,"Times New Roman",serif;
+  letter-spacing:-.02em;
+  margin:4px 0 12px;
+}
+.page p { color:#707b70; line-height:1.6; }
+.page .action-btn {
+  border:1px solid #dfe3d9;
+  border-radius:11px;
+  background:#e9ece4;
+  color:#344b3d;
+  box-shadow:none;
+  transition:background .15s ease, transform .15s ease;
+}
+.page .action-btn.primary { background:#dfe8dc; border-color:#d4dfd1; }
+.page .action-btn.danger { background:#f0e2dc; border-color:#ead5ce; color:#84584d; }
+.page .action-btn:hover { background:#e0e6dc; }
+.page .action-btn:active { transform:translateY(1px); }
+.page input,.page textarea,.page select {
+  border:1px solid #dedfd6;
+  border-radius:11px;
+  background:#fffefa;
+  color:#34443a;
+  box-shadow:none;
+  padding:12px 13px;
+}
+.page input:focus,.page textarea:focus,.page select:focus {
+  outline:2px solid #a9b8a3;
+  outline-offset:1px;
+}
+.page label { color:#59685c; font-size:12px; letter-spacing:.01em; }
+.page .status { color:#788477; }
+.page .status.error { color:#a34e48; }
+.page .status.success { color:#527657; }
+
+/* Kalender */
+.calendar-card { padding:clamp(16px,2.5vw,26px); }
+.calendar-topline { align-items:center; padding-bottom:17px; border-bottom:1px solid #e8e7df; }
+.calendar-topline h2 { font-size:27px; }
+.calendar-note { color:#7d897d; }
+.calendar-tabs { gap:8px; margin:17px 0; }
+.calendar-tab,.calendar-view-switch button {
+  border:1px solid #e0e3da;
+  border-radius:999px;
+  background:#f0f1eb;
+  color:#59685c;
+  padding:9px 14px;
+  font-size:12px;
+}
+.calendar-tab.active,.calendar-view-switch button.active {
+  background:#344b3d;
+  color:#fff;
+  outline:0;
+  border-color:#344b3d;
+}
+.calendar-navigation { margin:16px 0 12px; }
+.calendar-navigation strong { color:#344b3d; font:500 19px Georgia,"Times New Roman",serif; }
+.calendar-navigation button,.calendar-week-heading button {
+  background:#eef0e9;
+  border:1px solid #e0e3da;
+  color:#344b3d;
+  border-radius:10px;
+}
+.calendar-view-switch { max-width:300px; }
+.calendar-month-grid { gap:6px; }
+.calendar-weekday { color:#899286; font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.calendar-day { background:#f1f2ec; border:1px solid #e8e9e1; border-radius:11px; min-height:104px; }
+.calendar-day.today,.calendar-week-column.today { background:#f8f6ee; outline:2px solid #a4b39b; }
+.calendar-day-event { background:#dfe8dc; color:#465b49; border-radius:6px; }
+.calendar-day-event.birthday,.calendar-event-item.birthday,.birthday-item { background:#f2e4e3; }
+.calendar-day-event.all-day { background:#eee8d9; }
+.calendar-week-column,.calendar-week-row,.calendar-event-item,.birthday-item,.calendar-empty {
+  background:#f1f2ec;
+  border:1px solid #e7e8e0;
+  border-radius:13px;
+}
+.calendar-event-item.birthday,.birthday-item { border-color:#ead9d7; }
+.calendar-event-title { color:#344b3d; }
+.calendar-event-meta,.calendar-week-date small,.birthday-age { color:#818b7e; }
+.calendar-status { color:#7d897d; }
+
+/* Essen und Rezepte */
+.meal-editor,.recipe-panel {
+  background:#fbfaf6;
+  border:1px solid #e6e3da;
+  border-radius:22px;
+  padding:clamp(16px,2.5vw,26px);
+  box-shadow:0 12px 32px rgba(48,61,51,.05);
+}
+.meal-editor { margin-bottom:16px; }
+.recipe-panel { margin-top:16px; }
+.meal-editor .form-row { margin-top:8px; }
+.meal-selection { color:#7d897d; }
+.recipe-search { margin-top:14px; }
+.recipe-filters { gap:7px; }
+.recipe-filter {
+  border:1px solid #e0e3da;
+  background:#eef0e9;
+  color:#59685c;
+  border-radius:999px;
+  padding:9px 13px;
+}
+.recipe-filter.active { background:#344b3d; color:#fff; outline:0; border-color:#344b3d; }
+.recipe-count { color:#899286; }
+.recipe-grid { gap:12px; }
+.recipe-item,.recipe-detail-section {
+  background:#f1f2ec;
+  border:1px solid #e7e8e0;
+  border-radius:15px;
+}
+.recipe-item { padding:16px; }
+.recipe-item strong { color:#344b3d; font:500 17px/1.35 Georgia,"Times New Roman",serif; }
+.recipe-item small { color:#7d897d; }
+.recipe-actions button { border-radius:9px; }
+.recipe-detail { padding:clamp(16px,2.5vw,26px); }
+.recipe-detail-section h3 { color:#344b3d; font:500 17px Georgia,"Times New Roman",serif; }
+.recipe-detail-text { color:#536256; }
+
+/* Einkaufsliste */
+.shopping-card { padding:clamp(16px,2.5vw,26px); }
+.shopping-form {
+  background:#f1f2ec;
+  border:1px solid #e5e8df;
+  border-radius:16px;
+  padding:17px;
+  margin:18px 0;
+}
+.shopping-form h2 { font-size:20px; margin-bottom:14px; }
+.shopping-form-grid,.tasks-form-grid { gap:0 14px; }
+.shopping-category,.shopping-item,.shopping-empty,
+.shopping-list-category,.shopping-category-heading {
+  border-color:#e6e8df;
+}
+.shopping-category { background:#f5f5f0; border-radius:14px; padding:13px; }
+.shopping-item {
+  background:#fffefa;
+  border:1px solid #e9eae3;
+  border-radius:11px;
+  padding:11px 13px;
+  margin-top:7px;
+}
+.shopping-check { accent-color:#607b62; }
+.shopping-empty { background:#f1f2ec; border-radius:13px; padding:18px; color:#7d897d; }
+
+/* Aufgaben */
+.tasks-card { padding:clamp(16px,2.5vw,26px); }
+.tasks-form {
+  background:#f1f2ec;
+  border:1px solid #e5e8df;
+  border-radius:16px;
+  padding:17px;
+  margin:18px 0;
+}
+.tasks-form h2 { font-size:20px; margin-bottom:14px; }
+.tasks-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.tasks-tab {
+  border:1px solid #e0e3da;
+  border-radius:999px;
+  background:#eef0e9;
+  color:#59685c;
+  padding:9px 14px;
+  font-size:12px;
+}
+.tasks-tab.active { background:#344b3d; color:#fff; border-color:#344b3d; outline:0; }
+.task-section-title { color:#7d897d; font-size:11px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; margin:20px 0 9px; }
+.task-card,.task-history-item,.task-empty {
+  background:#f1f2ec;
+  border:1px solid #e6e8df;
+  border-radius:14px;
+  padding:14px;
+  margin-top:8px;
+}
+.task-card.overdue { background:#f5ece7; border-color:#eadbd2; }
+.task-card-title { color:#344b3d; font:500 17px Georgia,"Times New Roman",serif; }
+.task-card-meta,.task-card-description { color:#7b877a; }
+.task-card-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.task-card-actions button { border:1px solid #e0e3da; border-radius:9px; background:#e8ece4; color:#435747; padding:8px 10px; font:600 11px inherit; }
+.task-card-actions .task-done { background:#dfe8dc; }
+.task-card-actions .task-delete { background:#f0e2dc; color:#84584d; }
+.task-history-item { color:#667365; font-size:12px; line-height:1.5; }
+.task-empty { color:#7d897d; }
+
+/* PV & Energie */
+.solar-card { padding:clamp(16px,2.5vw,26px); }
+.solar-topline { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-bottom:17px; border-bottom:1px solid #e8e7df; }
+.solar-topline h2 { font-size:27px; }
+.solar-group-title { color:#536653; font:500 18px Georgia,"Times New Roman",serif; margin:22px 0 11px; }
+.solar-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.solar-metric {
+  min-width:0;
+  background:#f1f2ec;
+  border:1px solid #e7e8e0;
+  border-radius:14px;
+  padding:14px;
+}
+.solar-metric-label { color:#899286; font-size:10px; line-height:1.4; letter-spacing:.06em; text-transform:uppercase; }
+.solar-metric-value { display:block; color:#344b3d; font:500 clamp(19px,2.2vw,25px) Georgia,"Times New Roman",serif; margin-top:7px; overflow-wrap:anywhere; }
+.solar-status,.solar-note,.solar-updated { color:#7d897d; }
+.solar-status { background:#edf1e9; border:1px solid #e2e8de; border-radius:12px; padding:11px 13px; margin-top:14px; }
+
+@media(max-width:760px) {
+  .solar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .calendar-week-row { grid-template-columns:78px minmax(0,1fr); }
+}
+@media(max-width:600px) {
+  .page > .card,.page > .calendar-card,.page > .recipe-detail { border-radius:17px; }
+  .page h2 { font-size:22px; }
+  .calendar-topline,.solar-topline { align-items:stretch; flex-direction:column; }
+  .calendar-topline .action-btn,.solar-topline .action-btn { width:100%; }
+  .calendar-month-grid { gap:3px; }
+  .calendar-day { min-height:66px; padding:5px 3px; border-radius:7px; }
+  .calendar-day-number { font-size:10px; }
+  .calendar-day-event { font-size:8px; padding:3px; }
+  .calendar-weekday { font-size:9px; padding:5px 0; }
+  .calendar-navigation { flex-wrap:wrap; }
+  .calendar-navigation strong { min-width:calc(100% - 110px); order:-1; }
+  .recipe-grid { grid-template-columns:1fr; }
+  .recipe-detail-header { flex-direction:column; }
+  .shopping-form,.tasks-form { padding:13px; }
+  .solar-grid { gap:7px; }
+  .solar-metric { padding:11px; }
+  .solar-metric-label { font-size:9px; }
+  .solar-metric-value { font-size:19px; }
+}
 </style>
 </head>
 
