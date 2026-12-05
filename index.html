@@ -2421,7 +2421,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
   <!-- STARTSEITE -->
   <section id="start" class="page active">
-<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><button class="home-button" type="button" onclick="showPage('start',document.getElementById('navStart'))" aria-label="Zur Startseite">L</button><div class="home-clock" id="clock">--:--</div></div></section>
+<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><div class="home-clock" id="clock">--:--</div></div></section>
 <div class="home-section-heading"><h2>Heute bei uns</h2><span>Euer Tag im Überblick</span></div>
 <div class="dashboard editorial-dashboard">
 <article class="card calendar-home-card"><div class="card-label">Euer Tag im Überblick</div><h2>Was heute ansteht</h2><div id="homeCalendarToday" class="home-calendar-today"><div class="calendar-event">Die heutigen Termine werden geladen …</div></div><button class="action-btn" type="button" onclick="showPage('kalender',document.getElementById('navKalender'))">Kalender öffnen →</button></article>
@@ -5587,7 +5587,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=18", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=19", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
