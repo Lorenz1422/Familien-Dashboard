@@ -1,4 +1,4 @@
-const CACHE_NAME = "familienzentrale-shell-v1";
+const CACHE_NAME = "familienzentrale-shell-v2";
 const APP_START = "./";
 
 self.addEventListener("install", (event) => {
