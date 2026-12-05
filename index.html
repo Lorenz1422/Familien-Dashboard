@@ -2179,7 +2179,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   .home-hero{align-items:flex-start!important;gap:9px!important}
   .home-hero h2{font-size:clamp(23px,4vw,30px)!important}
   .home-hero-side{gap:6px!important}
-  .home-clock{font-size:21px!important}
+  .home-clock{font-size:32px!important}
   .dashboard.editorial-dashboard{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
   .dashboard.editorial-dashboard>.card,
   .dashboard.editorial-dashboard .calendar-home-card,
@@ -2329,7 +2329,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   #start>.home-hero{margin-bottom:0!important}
   #start .home-hero h2{font-size:clamp(20px,2.1vw,25px)!important;line-height:1.05!important;white-space:nowrap!important}
   #start .home-hero p{font-size:8px!important;line-height:1.2!important}
-  #start .home-clock{font-size:21px!important}
+  #start .home-clock{font-size:30px!important}
   #start .home-button{width:30px!important;height:30px!important}
   #start>.home-section-heading:not(.home-section-heading-lower){grid-column:1/-1!important;grid-row:2!important;margin:0!important;align-self:end!important}
   #start>.dashboard.editorial-dashboard{
@@ -5587,7 +5587,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=19", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=20", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
