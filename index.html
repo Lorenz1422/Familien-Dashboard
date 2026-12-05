@@ -2320,6 +2320,12 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   #start .home-hero p{font-size:9px!important;margin:2px 0!important}
   #start .home-date-pill{margin-top:3px!important;padding:3px 7px!important;font-size:8px!important}
   #start .home-hero-side{display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important}
+  #start .home-account-tile{display:flex!important;align-items:center!important;justify-content:center!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+  #start .home-account-tile #accountEmail{display:none!important}
+  #start .home-account-tile .action-btn{padding:7px 10px!important;font-size:9px!important;white-space:nowrap!important}
+  #start>.home-hero{margin-bottom:0!important}
+  #start .home-hero h2{font-size:clamp(20px,2.1vw,25px)!important;line-height:1.05!important;white-space:nowrap!important}
+  #start .home-hero p{font-size:8px!important;line-height:1.2!important}
   #start .home-clock{font-size:21px!important}
   #start .home-button{width:30px!important;height:30px!important}
   #start>.home-section-heading:nth-of-type(2){grid-column:1/-1!important;grid-row:2!important;margin:0!important;align-self:end!important}
@@ -2376,7 +2382,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   #start .home-pv-stat strong{font-size:15px!important}
   #start .home-pv-stat small,#start .home-pv-updated{font-size:8px!important}
   #start .home-pv-divider{height:24px!important}
-  #start>.home-account-tile{display:none!important}
+
 }
 
 
@@ -2412,7 +2418,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
   <!-- STARTSEITE -->
   <section id="start" class="page active">
-<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><button class="home-button" type="button" onclick="showPage('start',document.getElementById('navStart'))" aria-label="Zur Startseite">L</button><div class="home-clock" id="clock">--:--</div></div></section>
+<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><button class="home-button" type="button" onclick="showPage('start',document.getElementById('navStart'))" aria-label="Zur Startseite">L</button><div class="home-clock" id="clock">--:--</div><div class="home-account-tile"><span id="accountEmail">Angemeldet</span><button class="action-btn" id="logoutButton" type="button">Abmelden</button></div></div></section>
 <div class="home-section-heading"><h2>Heute bei uns</h2><span>Euer Tag im Überblick</span></div>
 <div class="dashboard editorial-dashboard">
 <article class="card calendar-home-card"><div class="card-label">Euer Tag im Überblick</div><h2>Was heute ansteht</h2><div id="homeCalendarToday" class="home-calendar-today"><div class="calendar-event">Die heutigen Termine werden geladen …</div></div><button class="action-btn" type="button" onclick="showPage('kalender',document.getElementById('navKalender'))">Kalender öffnen →</button></article>
@@ -2429,7 +2435,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 <div class="vehicle-data-foot" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
 <div class="home-section-heading home-section-heading-lower"><h2>Unser Zuhause</h2><span>Photovoltaik kompakt</span></div>
 <article class="card home-pv-card"><div class="home-pv-stat"><div class="home-pv-icon">☀</div><div><strong id="homeSolarToday">–</strong><small>Ertrag heute</small></div></div><div class="home-pv-divider"></div><div class="home-pv-stat"><div class="home-pv-icon">◉</div><div><strong id="homeSolarBattery">–</strong><small>Speicher-Ladestand</small></div></div><div class="home-pv-updated" id="homeSolarUpdated">PV-Daten werden geladen …</div></article>
-<div class="home-account-tile"><span id="accountEmail">Angemeldet</span><button class="action-btn" id="logoutButton" type="button">Abmelden</button></div>
+
 </section>
   <!-- ESSENSPLAN UND REZEPTE -->
   <section id="essen" class="page">
@@ -5577,7 +5583,7 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=14", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=15", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
