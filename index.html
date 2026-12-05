@@ -1826,6 +1826,89 @@ h1 {
   .page h2 { font-size:22px; }
 }
 
+
+/* FINAL DESIGN PASS — test-index.html */
+:root{--paper:#f3f0e8;--surface:#fbfaf6;--ink:#28362f;--muted:#7d847b;--forest:#344b3d;--sage:#dfe5d8;--sage-soft:#eef1e9;--clay:#bd8068;--clay-soft:#f0e2d9;--mist:#dfe8e8;--line:#e6e3da;--shadow:0 12px 32px rgba(48,61,51,.06);--radius:22px}
+body{background:var(--paper);color:var(--ink)}
+#appView{width:calc(100% - 244px);max-width:1440px;margin:0 auto 0 244px;padding:0 clamp(22px,4vw,62px) 56px}
+.dashboard.editorial-dashboard{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:15px;align-items:stretch}
+.editorial-dashboard>.card{min-width:0;min-height:0;padding:20px;border:1px solid rgba(57,72,59,.055);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);color:var(--ink);overflow:hidden}
+.editorial-dashboard .calendar-home-card{grid-row:span 2}
+.editorial-dashboard .home-meal-card{background:var(--clay-soft);display:flex;flex-direction:column;justify-content:space-between}
+.editorial-dashboard .shopping-home-card{background:var(--sage-soft)}
+.editorial-dashboard .recipes-home-card{background:var(--surface)}
+.editorial-dashboard .card-label{margin-bottom:9px;color:#7a8579;font-size:10px;font-weight:700;letter-spacing:.15em}
+.editorial-dashboard h2{margin:7px 0 14px;color:var(--ink);font:500 20px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.editorial-dashboard .action-btn{margin-top:14px;padding:10px 13px;border:1px solid #dfe5d8;border-radius:11px;background:#e7e9df;color:var(--forest);font-size:12px;font-weight:650;box-shadow:none}
+.home-section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 13px}
+.home-section-heading h2{margin:0;color:var(--ink);font:500 22px Georgia,"Times New Roman",serif}
+.home-section-heading span{color:var(--muted);font-size:11px}
+.home-section-heading-lower{margin-top:28px}
+.home-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin:0 0 27px}
+.home-eyebrow{margin-bottom:11px;color:#71806f;font-size:10px;font-weight:700;letter-spacing:.19em}
+.home-hero h2{margin:0 0 9px;color:var(--ink);font:500 clamp(32px,4vw,49px)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.home-hero p{margin:0;color:var(--muted);font-size:14px}
+.home-date-pill{display:flex;align-items:center;gap:12px;padding:10px 15px;border-radius:999px;background:#e7e9df;color:#586b59;font-size:12px;white-space:nowrap}
+.home-weather-inline{padding-left:11px;border-left:1px solid #cbd2c4}
+.agenda-event{display:grid;grid-template-columns:48px 4px minmax(0,1fr) 12px;gap:11px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.agenda-event:first-child{border-top:0}
+.agenda-time{color:#81877e;font-size:12px;font-variant-numeric:tabular-nums}
+.agenda-bar{height:34px;border-radius:8px;background:#9aa88f}.agenda-bar.birthday{background:var(--clay)}
+.agenda-content{min-width:0}.agenda-content strong{display:block;color:var(--ink);font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.agenda-content small{display:block;margin-top:3px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.agenda-arrow{color:#9aa095;font-size:12px}.agenda-empty{padding:13px 0;color:var(--muted);font-size:13px}.agenda-more{margin-top:8px;color:var(--muted);font-size:11px}
+.task-home-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px;color:#536354}
+.task-home-row:first-child{border-top:0}.task-home-row .task-count{padding:4px 9px;border-radius:999px;background:#e7e9df;color:#586b59;font-size:10px}
+.task-home-subheading{margin:13px 0 4px;color:#7a8579;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.task-home-due small{color:var(--muted);font-size:10px;white-space:nowrap}.task-home-empty{color:#71806f}
+.editorial-dashboard .home-meal-card h2{margin:10px 0 7px;color:#4a3b33;font-size:23px}
+.home-meal-plan{min-height:50px;color:#80685b;font:500 17px/1.4 Georgia,"Times New Roman",serif}
+.meal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;color:#8e6655;font-size:12px}
+.text-action{border:0;padding:0;background:transparent;color:#8e6655;font:600 11px Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;cursor:pointer}
+.editorial-dashboard .shopping-home-card h2{display:flex;align-items:center;gap:8px}.shopping-cart-symbol{display:inline-block}
+.home-preview-count{margin:5px 0 12px;color:var(--forest);font:500 29px/1.2 Georgia,"Times New Roman",serif}
+.home-preview-list{display:grid;gap:7px;margin:0 0 12px;min-height:35px}
+.home-preview-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px;color:#536354}
+.home-preview-row span:last-child{color:var(--muted);font-size:10px;white-space:nowrap}.home-preview-empty{padding:7px 0;color:var(--muted);font-size:11px}
+.home-vehicles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.home-vehicles .vehicle-tile{min-width:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fffefa;box-shadow:var(--shadow)}
+.home-vehicles .vehicle-photo{height:166px;background:linear-gradient(180deg,#f3f1eb 0%,#e9e8e1 100%)}
+.home-vehicles .vehicle-photo img{display:block;width:100%;height:100%;padding:8px 10px 4px;object-fit:contain;object-position:center;mix-blend-mode:multiply;filter:drop-shadow(0 8px 7px rgba(40,50,43,.12))}
+.home-vehicles .vehicle-tile-body{padding:17px 19px 19px}
+.home-vehicles .vehicle-tile-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.home-vehicles .vehicle-tile-head h3{margin:0;color:var(--ink);font:500 19px Georgia,"Times New Roman",serif}
+.home-vehicles .vehicle-updated{color:#8a8e83;font-size:10px;white-space:nowrap}
+.home-vehicles .vehicle-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-vehicles .vehicle-metric{min-width:0;padding:10px;border-radius:12px;background:#f3f4ee}
+.home-vehicles .vehicle-metric small{display:block;color:var(--muted);font-size:10px;line-height:1.3}
+.home-vehicles .vehicle-metric strong{display:block;margin-top:4px;color:var(--ink);font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.home-vehicles .vehicle-level-track{height:5px;margin-top:8px;border-radius:99px;background:#e2e5dc;overflow:hidden}
+.home-vehicles .vehicle-level-fill{display:block;width:0;height:100%;border-radius:inherit;background:#84977f}
+.home-vehicles .vehicle-live-note{min-height:24px;margin-top:10px;color:var(--muted);font-size:11px;line-height:1.4}
+.elroq-advisor{margin-top:12px;padding:12px 13px;border:1px solid #e4e8df;border-radius:13px;background:#eef1e9}
+.elroq-advisor-label{margin-bottom:5px;color:#7a8579;font-size:9px;font-weight:750;letter-spacing:.15em}
+.elroq-advisor strong{display:block;color:var(--forest);font:600 14px/1.35 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.elroq-advisor p{margin:4px 0 0;color:#6f7a6d;font-size:11px;line-height:1.45}
+.diesel-action{width:100%;margin-top:9px;padding:10px 12px;font-size:11px}
+.diesel-stations-result{margin-top:9px;color:#536354;font-size:11px}
+.diesel-station-row{padding:8px 9px;margin-top:6px;border:1px solid #e6e8df;border-radius:10px;background:#f4f5ef}
+.diesel-station-row strong{display:block;color:#344b3d;font-size:12px}.diesel-station-row span{display:block;margin-top:3px;color:#7d847b;font-size:10px}
+.diesel-station-price{font-weight:750;font-size:13px}.diesel-stations-meta{margin-top:7px;color:var(--muted);font-size:9px}
+.vehicle-data-foot{margin-top:10px;color:var(--muted);font-size:10px}
+.home-pv-card{display:flex;align-items:center;gap:22px;position:relative;padding:17px 20px;border:1px solid rgba(57,72,59,.055);border-radius:18px;background:var(--mist);box-shadow:var(--shadow)}
+.home-pv-stat{display:flex;align-items:center;gap:11px;min-width:0}.home-pv-icon{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:13px;background:#f4f2e9;color:#526b58;font-size:19px}
+.home-pv-stat strong{display:block;color:var(--forest);font:500 21px Georgia,"Times New Roman",serif}.home-pv-stat small{display:block;margin-top:3px;color:#71807c;font-size:10px}
+.home-pv-divider{width:1px;height:36px;background:#cbd8d7}.home-pv-updated{margin-left:auto;color:#7d847b;font-size:10px}
+.calendar-card,.page>.card,.page>.recipe-detail{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.calendar-day{background:#f1f2ec;border:1px solid #e8e9e1;border-radius:11px}.calendar-day.today{background:#f8f6ee;outline:2px solid #a4b39b}
+.calendar-day-event{background:#dfe8dc;color:#465b49;border-radius:6px}.calendar-day-event.birthday{background:#f2e4e3}
+.calendar-week-column,.calendar-week-row,.calendar-event-item,.birthday-item,.calendar-empty{background:#f1f2ec;border:1px solid #e7e8e0;border-radius:13px}
+.calendar-tab,.calendar-view-switch button,.calendar-navigation button{background:#eef0e9;border:1px solid #e0e3da;color:#59685c;border-radius:999px}
+.calendar-tab.active,.calendar-view-switch button.active{background:var(--forest);color:#fff;border-color:var(--forest);outline:0}
+@media(max-width:1100px){#appView{width:calc(100% - 210px);margin-left:210px;padding-left:22px;padding-right:22px}header{margin-left:210px;padding-left:22px;padding-right:22px}#mainNav{width:210px}.dashboard.editorial-dashboard{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.editorial-dashboard .calendar-home-card{grid-row:span 2}}
+@media(max-width:760px){.home-hero{align-items:flex-start;flex-direction:column;gap:14px}.home-date-pill{align-self:flex-start}}
+@media(max-width:600px){header{margin:0 0 16px;padding:11px 14px}#appView{width:100%;margin:0;padding:0 13px 25px}#mainNav{inset:auto 6px 6px 6px;width:auto;height:auto;padding:6px}#mainNav button{font-size:9px}.home-hero{margin-bottom:21px}.home-hero h2{font-size:34px}.home-date-pill{font-size:11px;padding:9px 12px}.home-section-heading h2{font-size:20px}.dashboard.editorial-dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.editorial-dashboard .calendar-home-card{grid-column:1/-1;grid-row:auto}.editorial-dashboard>.card{padding:15px;border-radius:18px}.editorial-dashboard .home-meal-card{min-height:160px}.editorial-dashboard .shopping-home-card,.editorial-dashboard .recipes-home-card{min-height:180px}.home-vehicles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-vehicles .vehicle-photo{height:92px}.home-vehicles .vehicle-tile-body{padding:11px}.home-vehicles .vehicle-tile-head{display:block;margin-bottom:9px}.home-vehicles .vehicle-tile-head h3{font-size:15px}.home-vehicles .vehicle-updated{display:block;padding-top:4px}.home-vehicles .vehicle-metrics{gap:5px}.home-vehicles .vehicle-metric{padding:8px}.home-vehicles .vehicle-metric strong{font-size:15px}.home-vehicles .vehicle-live-note{font-size:10px}.elroq-advisor{padding:9px}.elroq-advisor strong{font-size:12px}.elroq-advisor p{font-size:10px}.diesel-action{padding:8px 5px;font-size:9px}.home-pv-card{gap:12px;padding:14px;flex-wrap:wrap}.home-pv-stat{gap:7px}.home-pv-stat strong{font-size:17px}.home-pv-stat small{font-size:9px}.home-pv-icon{width:32px;height:32px;font-size:16px}.home-pv-divider{height:30px}.home-pv-updated{width:100%;margin-left:0}.agenda-event{grid-template-columns:42px 3px minmax(0,1fr) 10px;gap:8px;padding:10px 0}.agenda-time{font-size:11px}.agenda-content strong{font-size:12px}.agenda-content small{font-size:10px}}
+
 </style>
 </head>
 
@@ -1874,192 +1957,24 @@ h1 {
 
   <!-- STARTSEITE -->
   <section id="start" class="page active">
-
-    <section class="home-hero">
-      <div>
-        <div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div>
-        <h2>Guten Morgen,<br>Familie Lorenz.</h2>
-        <p>Alles Wichtige für euren Tag an einem Ort.</p>
-      </div>
-      <div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">☀ Wetter</span></div>
-    </section>
-    <div class="home-section-heading"><h2>Heute bei uns</h2><span>Euer Tag im Überblick</span></div>
-    <div class="dashboard">
-
-      <div class="card blue">
-        <div class="card-label">Unser Alltag · Heute</div>
-        <h2>📅 Familienkalender</h2>
-        <div id="homeCalendarToday" class="home-calendar-today">
-          <div class="calendar-event">Die heutigen Termine werden geladen …</div>
-        </div>
-        <div class="card-footer">Eure Termine für heute</div>
-        <button class="action-btn" type="button" style="margin-top:12px" onclick="showPage('kalender',document.getElementById('navKalender'))">Kalender öffnen →</button>
-      </div>
-
-      <div class="card green">
-        <div class="card-label">Gemeinsam schaffen wir das</div>
-        <h2>✅ Unsere Aufgaben</h2>
-        <div id="homeTaskPreview">
-          <div class="task-line"><span>Aufgaben werden geladen …</span></div>
-        </div>
-        <button class="action-btn task-home-more" type="button" onclick="showPage('aufgaben',document.getElementById('navAufgaben'))">Aufgaben ansehen →</button>
-      </div>
-
-      <div class="card meal-card">
-        <div class="meal-header">
-          <div>
-            <div class="card-label">Was gibt es heute?</div>
-            <h2>🥣 Unser Wochen-Essensplan</h2>
-          </div>
-          <span class="meal-badge">ABENDESSEN</span>
-        </div>
-
-        <div class="meal-week-navigation">
-          <button class="week-nav-button" id="previousWeekButton" type="button" aria-label="Vorherige Woche">‹</button>
-          <div class="week-label" id="mealWeekLabel">Diese Woche</div>
-          <button class="week-nav-button" id="nextWeekButton" type="button" aria-label="Nächste Woche">›</button>
-        </div>
-
-        <div class="meal-week" id="mealWeek"></div>
-        <div class="card-footer" id="mealToday">Euer Abendessen für heute</div>
-        <div style="margin-top:12px">
-          <button class="action-btn" type="button" onclick="showPage('essen',document.getElementById('navEssen'))">
-            Essensplan bearbeiten →
-          </button>
-        </div>
-      </div>
-
-      <article class="card shopping-home-card">
-        <div class="card-label">Gut vorbereitet</div>
-        <h2>Unsere Einkaufsliste</h2>
-        <div class="home-preview-count" id="homeShoppingCount">Einkaufsliste wird geladen …</div>
-        <div class="home-preview-list" id="homeShoppingPreview"></div>
-        <button class="action-btn" type="button" onclick="showPage('einkaufen',document.getElementById('navEinkaufen'))">Einkaufsliste öffnen →</button>
-      </article>
-
-      <article class="card recipes-home-card">
-        <div class="card-label">Ideen für später</div>
-        <h2>Unsere Rezepte</h2>
-        <div class="home-preview-count" id="homeRecipeCount">Rezepte werden geladen …</div>
-        <div class="home-preview-list" id="homeRecipePreview"></div>
-        <button class="action-btn" type="button" onclick="showPage('essen',document.getElementById('navEssen'))">Rezepte entdecken →</button>
-      </article>
-
-      <section class="card car-card">
-        <div class="card-label">Mobilität · Unsere Fahrzeuge</div>
-        <h2>Unterwegs mit der Familie</h2>
-        <div class="vehicle-showcase">
-          <article class="vehicle-tile">
-            <div class="vehicle-photo">
-              <img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.06.jpeg" alt="Škoda Elroq">
-            </div>
-            <div class="vehicle-tile-body">
-              <div class="vehicle-tile-head">
-                <h3>Škoda Elroq</h3>
-                <span class="vehicle-updated" id="elroqVehicleUpdated">–</span>
-              </div>
-              <div class="vehicle-metrics">
-                <div class="vehicle-metric">
-                  <small>Akku</small>
-                  <strong id="elroqSoc">–</strong>
-                  <div class="vehicle-level-track"><span class="vehicle-level-fill" id="elroqSocBar"></span></div>
-                </div>
-                <div class="vehicle-metric">
-                  <small>Reichweite</small>
-                  <strong id="elroqRange">–</strong>
-                </div>
-                <div class="vehicle-metric hidden" id="elroqChargePowerWrap">
-                  <small>Ladeleistung</small>
-                  <strong id="elroqChargePower">–</strong>
-                </div>
-              </div>
-              <div class="vehicle-live-note" id="elroqChargeState">Fahrzeugdaten werden geladen …</div>
-            </div>
-          </article>
-          <article class="vehicle-tile">
-            <div class="vehicle-photo">
-              <img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.25.jpeg" alt="Škoda Superb">
-            </div>
-            <div class="vehicle-tile-body">
-              <div class="vehicle-tile-head">
-                <h3>Škoda Superb</h3>
-                <span class="vehicle-updated" id="superbVehicleUpdated">–</span>
-              </div>
-              <div class="vehicle-metrics">
-                <div class="vehicle-metric">
-                  <small>Tank</small>
-                  <strong id="superbFuel">–</strong>
-                  <div class="vehicle-level-track"><span class="vehicle-level-fill" id="superbFuelBar"></span></div>
-                </div>
-                <div class="vehicle-metric">
-                  <small>Reichweite</small>
-                  <strong id="superbRange">–</strong>
-                </div>
-              </div>
-              <div class="vehicle-live-note" id="dieselAdvisorHint">Tankstellen-Suche wird anhand der Reichweite freigeschaltet.</div>
-              <button class="action-btn" id="dieselStationsButton" type="button"
-                onclick="loadDieselStations()" disabled>
-                Günstige Dieselpreise anzeigen
-              </button>
-              <div id="dieselStationsResult" class="diesel-stations-result" aria-live="polite"></div>
-            </div>
-          </article>
-        </div>
-        <div class="vehicle-data-foot" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
-      </section>
- 
-      <div class="card solar-home-card">
-        <div class="card-label">Unsere Energie · Sungrow</div>
-        <h2>☀️ Photovoltaik</h2>
-        <div class="solar-home-values">
-          <div class="solar-home-value">
-            <small>Aktuelle PV-Leistung</small>
-            <strong id="homeSolarPower">–</strong>
-          </div>
-          <div class="solar-home-value">
-            <small>Batterie-Ladestand</small>
-            <strong id="homeSolarBattery">–</strong>
-          </div>
-          <div class="solar-home-value">
-            <small>Ertrag heute</small>
-            <strong id="homeSolarToday">–</strong>
-          </div>
-          <div class="solar-home-value">
-            <small>Hausverbrauch heute</small>
-            <strong id="homeSolarHouse">–</strong>
-          </div>
-        </div>
-        <div class="card-footer" id="homeSolarUpdated">PV-Daten werden geladen …</div>
-        <button class="action-btn" type="button" style="margin-top:12px" onclick="showPage('pv',document.getElementById('navPV'))">PV-Dashboard öffnen →</button>
-      </div>
-
-      <div class="card charger-advisor-card">
-        <div class="card-label">Energie clever nutzen</div>
-        <h2>🔌 Elroq-Ladeberater</h2>
-        <div class="charger-advisor-grid">
-          <div class="charger-advisor-metric">
-            <small>Elroq-Akku</small>
-            <strong id="advisorCarSoc">–</strong>
-          </div>
-          <div class="charger-advisor-metric">
-            <small>Hausakku</small>
-            <strong id="advisorHomeSoc">–</strong>
-          </div>
-          <div class="charger-advisor-metric">
-            <small>PV-Leistung</small>
-            <strong id="advisorPvPower">–</strong>
-          </div>
-        </div>
-        <div class="charger-advisor-recommendation">
-          <strong id="advisorRecommendation">Daten werden geladen …</strong>
-          <p id="advisorReason">Die Empfehlung erscheint nach dem Datenabruf.</p>
-        </div>
-        <div class="charger-advisor-note" id="advisorPowerNote">Maximal 5 kW am vorhandenen Anschluss · keine automatische Fahrzeugsteuerung.</div>
-      </div>
-
-    </div>
-  </section>
-
+<section class="home-hero"><div><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p></div><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">☀ Wetter</span></div></section>
+<div class="home-section-heading"><h2>Heute bei uns</h2><span>Euer Tag im Überblick</span></div>
+<div class="dashboard editorial-dashboard">
+<article class="card calendar-home-card"><div class="card-label">Euer Tag im Überblick</div><h2>Was heute ansteht</h2><div id="homeCalendarToday" class="home-calendar-today"><div class="calendar-event">Die heutigen Termine werden geladen …</div></div><button class="action-btn" type="button" onclick="showPage('kalender',document.getElementById('navKalender'))">Kalender öffnen →</button></article>
+<article class="card tasks-home-card"><div class="card-label">Gemeinsam schaffen</div><h2>Kleine Aufgaben</h2><div id="homeTaskPreview"><div class="task-line"><span>Aufgaben werden geladen …</span></div></div><button class="action-btn task-home-more" type="button" onclick="showPage('aufgaben',document.getElementById('navAufgaben'))">Alle Aufgaben ansehen →</button></article>
+<article class="card meal-card home-meal-card"><div><div class="card-label">Aus eurer Küche</div><h2>Was gibt’s heute?</h2><div class="home-meal-plan" id="mealToday">Euer Abendessen wird geladen …</div></div><div class="meal-foot"><button class="text-action" type="button" onclick="showPage('essen',document.getElementById('navEssen'))">Wochenplan öffnen →</button><span>♨</span></div></article>
+<article class="card shopping-home-card"><div class="card-label">Gut vorbereitet</div><h2><span class="shopping-cart-symbol" aria-hidden="true">🛒</span> Einkaufsliste</h2><div class="home-preview-count" id="homeShoppingCount">Einkaufsliste wird geladen …</div><div class="home-preview-list" id="homeShoppingPreview"></div><button class="action-btn" type="button" onclick="showPage('einkaufen',document.getElementById('navEinkaufen'))">Einkaufsliste öffnen →</button></article>
+<article class="card recipes-home-card"><div class="card-label">Ideen für später</div><h2>Eure Rezepte</h2><div class="home-preview-count" id="homeRecipeCount">Rezepte werden geladen …</div><div class="home-preview-list" id="homeRecipePreview"></div><button class="action-btn" type="button" onclick="showPage('essen',document.getElementById('navEssen'))">Rezepte entdecken →</button></article>
+</div>
+<div class="home-section-heading home-section-heading-lower"><h2>Unterwegs &amp; zuhause</h2><span>Mobilität und Energie</span></div>
+<div class="home-vehicles">
+<article class="card vehicle-tile"><div class="vehicle-photo"><img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.06.jpeg" alt="Škoda Elroq"></div><div class="vehicle-tile-body"><div class="vehicle-tile-head"><h3>Škoda Elroq</h3><span class="vehicle-updated" id="elroqVehicleUpdated">–</span></div><div class="vehicle-metrics"><div class="vehicle-metric"><small>Akku</small><strong id="elroqSoc">–</strong><div class="vehicle-level-track"><span class="vehicle-level-fill" id="elroqSocBar"></span></div></div><div class="vehicle-metric"><small>Reichweite</small><strong id="elroqRange">–</strong></div><div class="vehicle-metric hidden" id="elroqChargePowerWrap"><small>Ladeleistung</small><strong id="elroqChargePower">–</strong></div></div><div class="vehicle-live-note" id="elroqChargeState">Fahrzeugdaten werden geladen …</div><div class="elroq-advisor"><div class="elroq-advisor-label">LADEBERATER</div><strong id="elroqChargeAdvice">Empfehlung wird geladen …</strong><p id="elroqChargeAdviceReason">Sungrow- und Fahrzeugdaten werden abgeglichen.</p></div></div></article>
+<article class="card vehicle-tile"><div class="vehicle-photo superb-photo"><img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.25.jpeg" alt="Škoda Superb"></div><div class="vehicle-tile-body"><div class="vehicle-tile-head"><h3>Škoda Superb</h3><span class="vehicle-updated" id="superbVehicleUpdated">–</span></div><div class="vehicle-metrics"><div class="vehicle-metric"><small>Tank</small><strong id="superbFuel">–</strong><div class="vehicle-level-track"><span class="vehicle-level-fill" id="superbFuelBar"></span></div></div><div class="vehicle-metric"><small>Reichweite</small><strong id="superbRange">–</strong></div></div><div class="vehicle-live-note" id="dieselAdvisorHint">Tankstellen-Suche ab 200 km Restreichweite.</div><button class="action-btn diesel-action" id="dieselStationsButton" type="button" onclick="loadDieselStations()" disabled>Günstige Dieselpreise anzeigen</button><div id="dieselStationsResult" class="diesel-stations-result" aria-live="polite"></div></div></article>
+</div>
+<div class="vehicle-data-foot" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
+<div class="home-section-heading home-section-heading-lower"><h2>Unser Zuhause</h2><span>Photovoltaik kompakt</span></div>
+<article class="card home-pv-card"><div class="home-pv-stat"><div class="home-pv-icon">☀</div><div><strong id="homeSolarToday">–</strong><small>Ertrag heute</small></div></div><div class="home-pv-divider"></div><div class="home-pv-stat"><div class="home-pv-icon">◉</div><div><strong id="homeSolarBattery">–</strong><small>Speicher-Ladestand</small></div></div><div class="home-pv-updated" id="homeSolarUpdated">PV-Daten werden geladen …</div></article>
+</section>
   <!-- ESSENSPLAN UND REZEPTE -->
   <section id="essen" class="page">
     <div class="card meal-editor">
@@ -2301,8 +2216,8 @@ h1 {
             <div>
               <label for="taskAssignee">Wer ist zuständig?</label>
               <select id="taskAssignee">
-                <option value="Mama">👩 Mama</option>
-                <option value="Papa">👨 Papa</option>
+                <option value="Mama">Anne</option>
+                <option value="Papa">Andy</option>
                 <option value="Gemeinsam" selected>👨‍👩‍👧 Gemeinsam</option>
               </select>
             </div>
@@ -2353,68 +2268,16 @@ h1 {
     </div>
   </section>
 <!-- SUNGROW-PV-DASHBOARD -->
-  <section id="pv" class="page">
-    <div class="card solar-card">
-      <div class="solar-topline">
-        <div>
-          <div class="card-label">Unsere Energie · Sungrow</div>
-          <h2>☀️ PV &amp; Ladeübersicht</h2>
-          <p>Kompakte Anlagenwerte als Grundlage für die Ladeempfehlung deines Škoda Elroq.</p>
-        </div>
-        <button class="action-btn primary" id="solarRefreshButton" type="button">↻ Aktualisieren</button>
-      </div>
-
-      <div class="solar-group-title">☀️ PV-Anlage &amp; Haus</div>
-      <div class="solar-grid">
-        <div class="solar-metric">
-          <div class="solar-metric-label">Aktuelle PV-Leistung</div>
-          <strong class="solar-metric-value" id="solarPvPower">–</strong>
-        </div>
-        <div class="solar-metric">
-          <div class="solar-metric-label">PV-Ertrag heute</div>
-          <strong class="solar-metric-value" id="solarPvToday">–</strong>
-        </div>
-        <div class="solar-metric">
-          <div class="solar-metric-label">Hausverbrauch heute</div>
-          <strong class="solar-metric-value" id="solarHouseToday">–</strong>
-        </div>
-        <div class="solar-metric">
-          <div class="solar-metric-label">Einspeisung heute</div>
-          <strong class="solar-metric-value" id="solarFeedToday">–</strong>
-        </div>
-      </div>
-
-      <div class="solar-group-title">🔋 Batteriespeicher · SBR096 · 9,6 kWh</div>
-      <div class="solar-grid">
-        <div class="solar-metric">
-          <div class="solar-metric-label">Ladezustand</div>
-          <strong class="solar-metric-value" id="solarBatterySoc">–</strong>
-        </div>
-        <div class="solar-metric">
-          <div class="solar-metric-label">Temperatur</div>
-          <strong class="solar-metric-value" id="solarBatteryTemp">–</strong>
-        </div>
-        <div class="solar-metric">
-          <div class="solar-metric-label">Gesundheitszustand</div>
-          <strong class="solar-metric-value" id="solarBatteryHealth">–</strong>
-        </div>
-      </div>
-
-      <div class="solar-last-update" id="solarLastUpdate">Letzter Datenabruf: noch nicht vorhanden</div>
-      <div class="solar-status" id="solarStatus" aria-live="polite">PV-Daten werden geladen …</div>
-    </div>
-  </section>
-
-</main>
+  </main>
 
 <nav id="mainNav" class="hidden" aria-label="Hauptnavigation">
   <div class="nav-section-label">UNSER ALLTAG</div>
   <button id="navStart" class="active" onclick="showPage('start',this)"><span class="nav-ico">⌂</span><span>Übersicht</span></button>
   <button id="navKalender" onclick="showPage('kalender',this)"><span class="nav-ico">▦</span><span>Kalender</span></button>
   <button id="navAufgaben" onclick="showPage('aufgaben',this)"><span class="nav-ico">✓</span><span>Aufgaben</span></button>
-  <button id="navEinkaufen" onclick="showPage('einkaufen',this)"><span class="nav-ico">⌑</span><span>Einkauf</span></button>
+  <button id="navEinkaufen" onclick="showPage('einkaufen',this)"><span class="nav-ico">🛒</span><span>Einkauf</span></button>
   <button id="navEssen" onclick="showPage('essen',this)"><span class="nav-ico">♨</span><span>Essen & Rezepte</span></button>
-  <button id="navPV" onclick="showPage('pv',this)"><span class="nav-ico">↗</span><span>Energie & PV</span></button>
+
   <div class="nav-side-note">Ein guter Tag beginnt<br>mit einem guten Überblick.</div>
 </nav>
 
@@ -2490,16 +2353,14 @@ function formatWeekRange(start) {
 
 function updateClock() {
   var now = new Date();
-  document.getElementById("clock").textContent =
-    now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
-  var fullDate = now.toLocaleDateString("de-DE",{
-    weekday:"long",day:"numeric",month:"long",year:"numeric"
-  });
-  document.getElementById("date").textContent = fullDate;
+  var hour = now.getHours();
+  document.getElementById("clock").textContent = now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("date").textContent = now.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   var homeDate = document.getElementById("homeDateLabel");
-  if (homeDate) homeDate.textContent = now.toLocaleDateString("de-DE",{
-    day:"2-digit",month:"long",year:"numeric"
-  });
+  if (homeDate) homeDate.textContent = now.toLocaleDateString("de-DE",{day:"2-digit",month:"long",year:"numeric"});
+  var greeting = hour < 10 ? "Guten Morgen," : hour < 18 ? "Servus," : hour < 22 ? "Guten Abend," : "Gute Nacht,";
+  var greetingElement = document.getElementById("homeGreeting");
+  if (greetingElement) greetingElement.innerHTML = greeting + "<br>Familie Lorenz.";
 }
 
 /* NAVIGATION */
@@ -2520,7 +2381,6 @@ function showPage(id,button) {
       kalender:"navKalender",
       einkaufen:"navEinkaufen",
       aufgaben:"navAufgaben",
-      pv:"navPV"
     };
     navButton = navIds[id] ? document.getElementById(navIds[id]) : null;
   }
@@ -2529,7 +2389,6 @@ function showPage(id,button) {
   if (id === "essen") renderRecipes();
   if (id === "einkaufen") renderShoppingList();
   if (id === "aufgaben") renderTasks();
-  if (id === "pv") loadSolarData();
   if (id === "kalender") {
     if (!calendarLoaded) loadCalendar();
     renderCalendar();
@@ -2789,29 +2648,13 @@ async function loadVehicleData() {
 var superbCurrentRangeKm = null;
 
 function updateDieselStationsButton(rangeKm) {
-  var button = document.getElementById("dieselStationsButton");
-  var hint = document.getElementById("dieselAdvisorHint");
-  if (!button || !hint) return;
-
-  var range = Number(rangeKm);
-  superbCurrentRangeKm = Number.isFinite(range) ? range : null;
-  var normalMode = superbCurrentRangeKm !== null && superbCurrentRangeKm < 200;
-  var testMode = superbCurrentRangeKm !== null && superbCurrentRangeKm > 700;
-
-  button.disabled = !(normalMode || testMode);
-  button.textContent = testMode
-    ? "🧪 Dieselpreise testen"
-    : "⛽ Günstige Dieselpreise anzeigen";
-
-  if (normalMode) {
-    hint.textContent = "Reichweite unter 200 km · Tankstellen-Suche ist freigeschaltet.";
-  } else if (testMode) {
-    hint.textContent = "Testmodus · Reichweite über 700 km. Die Abfrage nutzt den in Tankerkönig hinterlegten Standort Finningen.";
-  } else if (superbCurrentRangeKm !== null) {
-    hint.textContent = "Tankstellen-Suche wird unter 200 km Reichweite freigeschaltet.";
-  } else {
-    hint.textContent = "Warte auf die Superb-Reichweite, um die Tankstellen-Suche freizuschalten.";
-  }
+  var button=document.getElementById("dieselStationsButton");var hint=document.getElementById("dieselAdvisorHint");
+  if(!button||!hint)return;var range=Number(rangeKm);superbCurrentRangeKm=Number.isFinite(range)?range:null;
+  var needsRefuel=superbCurrentRangeKm!==null&&superbCurrentRangeKm<=200;
+  button.disabled=!needsRefuel;button.textContent="Günstige Dieselpreise anzeigen";
+  if(needsRefuel)hint.textContent="Noch "+Math.round(superbCurrentRangeKm)+" km Reichweite · Tankstellen in der Nähe vergleichen.";
+  else if(superbCurrentRangeKm!==null)hint.textContent="Tankstellenvergleich wird bei 200 km Restreichweite freigeschaltet.";
+  else hint.textContent="Warte auf die aktuelle Superb-Reichweite.";
 }
 
 async function loadDieselStations() {
@@ -2963,72 +2806,16 @@ function solarFormat(id) {
 }
 
 function renderChargerAdvisor() {
-  var carSocEl = document.getElementById("advisorCarSoc");
-  if (!carSocEl) return;
-
-  var homeSocRow = solarRow(58604);
-  var pvRow = solarRow(83033);
-  var homeSoc = homeSocRow ? Number(homeSocRow.wert) : NaN;
-  var pvPower = pvRow ? Number(pvRow.wert) : NaN;
-  var carSoc = elroqVehicleData && elroqVehicleData.ladestand_prozent != null
-    ? Number(elroqVehicleData.ladestand_prozent)
-    : NaN;
-
-  carSocEl.textContent = Number.isFinite(carSoc)
-    ? vehicleNumber(carSoc, "%")
-    : "–";
-  document.getElementById("advisorHomeSoc").textContent =
-    Number.isFinite(homeSoc) ? vehicleNumber(homeSoc, "%", 1) : "–";
-  document.getElementById("advisorPvPower").textContent =
-    Number.isFinite(pvPower) ? solarFormat(83033) : "–";
-
-  var recommendation = document.getElementById("advisorRecommendation");
-  var reason = document.getElementById("advisorReason");
-  var note = document.getElementById("advisorPowerNote");
-
-  if (solarLoadError || !solarLastUpdate || !homeSocRow || !pvRow || !elroqVehicleData) {
-    recommendation.textContent = "Noch keine sichere Empfehlung";
-    reason.textContent = "Sungrow- oder Elroq-Daten fehlen derzeit.";
-    note.textContent = "Die Empfehlung wird aktualisiert, sobald beide Datenquellen verfügbar sind.";
-    return;
-  }
-
-  var solarAge = Date.now() - new Date(solarLastUpdate).getTime();
-  var vehicleAge = Date.now() - new Date(elroqVehicleData.abgerufen_am).getTime();
-
-  if (!Number.isFinite(solarAge) || solarAge > 15 * 60 * 1000 ||
-      !Number.isFinite(vehicleAge) || vehicleAge > 35 * 60 * 1000) {
-    recommendation.textContent = "Daten zu alt";
-    reason.textContent = "Bitte Sungrow- und Fahrzeugdaten aktualisieren, bevor du entscheidest.";
-    note.textContent = "Die Ladeempfehlung verwendet nur frische Messwerte.";
-    return;
-  }
-
-  if (!Number.isFinite(homeSoc) || !Number.isFinite(pvPower) || !Number.isFinite(carSoc)) {
-    recommendation.textContent = "Messwerte unvollständig";
-    reason.textContent = "Akku- oder Leistungswerte sind nicht plausibel verfügbar.";
-    note.textContent = "Keine Ladeleistung wird geschätzt.";
-    return;
-  }
-
-  if (homeSoc < 60) {
-    recommendation.textContent = "⏸ Warten · Hausakku zuerst";
-    reason.textContent = "Der Hausspeicher liegt bei " +
-      vehicleNumber(homeSoc, "%", 1) + " und damit unter dem Mindestziel von 60 %.";
-    note.textContent = "Elroq-Laden zurückstellen. Anschlussgrenze: maximal 5 kW.";
-    return;
-  }
-
-  if (pvPower <= 0) {
-    recommendation.textContent = "⏸ Warten · wenig PV";
-    reason.textContent = "Der Hausakku hat sein Mindestziel erreicht, aber die PV-Anlage erzeugt aktuell keinen Strom.";
-    note.textContent = "Netzstrom kostet rechnerisch ca. 37,65 ct je gespeicherter kWh; PV ca. 9,54 ct.";
-    return;
-  }
-
-  recommendation.textContent = "☀️ PV-Laden prüfen";
-  reason.textContent = "Der Hausakku liegt bei mindestens 60 % und die PV-Anlage erzeugt Strom.";
-  note.textContent = "Der echte PV-Überschuss ist nicht direkt messbar. Deshalb keine verlässliche kW-Empfehlung; maximal 5 kW.";
+  var recommendation=document.getElementById("elroqChargeAdvice");var reason=document.getElementById("elroqChargeAdviceReason");
+  if(!recommendation||!reason)return;var homeSocRow=solarRow(58604);var pvRow=solarRow(83033);
+  var homeSoc=homeSocRow?Number(homeSocRow.wert):NaN;var pvPower=pvRow?Number(pvRow.wert):NaN;
+  if(solarLoadError||!solarLastUpdate||!homeSocRow||!pvRow||!elroqVehicleData){recommendation.textContent="Noch keine Empfehlung";reason.textContent="Sungrow- oder Elroq-Daten sind gerade nicht vollständig verfügbar.";return;}
+  var solarAge=Date.now()-new Date(solarLastUpdate).getTime();var vehicleAge=Date.now()-new Date(elroqVehicleData.abgerufen_am).getTime();
+  if(!Number.isFinite(solarAge)||solarAge>15*60*1000||!Number.isFinite(vehicleAge)||vehicleAge>35*60*1000){recommendation.textContent="Daten werden aktualisiert";reason.textContent="Die Messwerte sind nicht aktuell genug für eine sichere Ladeempfehlung.";return;}
+  if(!Number.isFinite(homeSoc)||!Number.isFinite(pvPower)){recommendation.textContent="Noch keine Empfehlung";reason.textContent="Die erforderlichen PV- und Speicherwerte fehlen.";return;}
+  if(homeSoc<60){recommendation.textContent="⏸ Laden lohnt sich noch nicht";reason.textContent="Der Hausspeicher liegt bei "+vehicleNumber(homeSoc,"%")+". Erst den Speicher auf mindestens 60 % bringen.";return;}
+  if(pvPower<=0){recommendation.textContent="⏸ Aktuell lieber warten";reason.textContent="Der Hausspeicher ist ausreichend geladen, aber die PV-Anlage erzeugt gerade keinen Strom.";return;}
+  recommendation.textContent="☀ PV-Laden lohnt sich";reason.textContent="Hausspeicher bei "+vehicleNumber(homeSoc,"%")+" und aktuelle PV-Erzeugung vorhanden. Maximal 5 kW Ladeleistung.";
 }
 
 function renderSolarDashboard() {
@@ -3083,23 +2870,11 @@ function renderSolarDashboard() {
   renderChargerAdvisor();
 }
 
-document.getElementById("solarRefreshButton").addEventListener("click",function() {
-  loadSolarData();
-});
-
 /* WOCHEN-NAVIGATION */
 function changeDisplayedWeek(direction) {
   displayedWeekStart.setDate(displayedWeekStart.getDate() + direction * 7);
   renderMealWeek();
 }
-
-document.getElementById("previousWeekButton").addEventListener("click",function() {
-  changeDisplayedWeek(-1);
-});
-
-document.getElementById("nextWeekButton").addEventListener("click",function() {
-  changeDisplayedWeek(1);
-});
 
 /* WOCHENANSICHT */
 function getRecipeName(id) {
@@ -3110,60 +2885,10 @@ function getRecipeName(id) {
 }
 
 function renderMealWeek() {
-  var container = document.getElementById("mealWeek");
-  container.innerHTML = "";
-
-  var start = new Date(displayedWeekStart);
-  var today = localDateString(new Date());
-  var todayMeal = "";
-  var isCurrentWeek = localDateString(start) === localDateString(mondayOfWeek(new Date()));
-
-  document.getElementById("mealWeekLabel").textContent =
-    isCurrentWeek ? "Diese Woche" : formatWeekRange(start);
-
-  for (var i=0;i<7;i++) {
-    var date = new Date(start);
-    date.setDate(start.getDate()+i);
-    var key = localDateString(date);
-    var meal = meals.find(function(item) { return item.datum === key; });
-    var name = meal ? getRecipeName(meal.rezept_id) : "";
-    if (meal && !name && meal.notiz) name = meal.notiz;
-    if (!name) name = "Noch offen";
-    if (key === today) todayMeal = name;
-
-    var day = document.createElement("div");
-    day.className = "meal-day" + (key === today ? " today" : "");
-    day.setAttribute("data-date",key);
-
-    var strong = document.createElement("strong");
-    strong.textContent = dayNames[i];
-
-    var icon = document.createElement("span");
-    icon.className = "meal-icon";
-    icon.textContent = name === "Noch offen" ? "➕" : "🥣";
-
-    var small = document.createElement("small");
-    small.textContent = name;
-
-    day.appendChild(strong);
-    day.appendChild(icon);
-    day.appendChild(small);
-    day.addEventListener("click",function() {
-      document.getElementById("mealDate").value = this.getAttribute("data-date");
-      loadMealEditor();
-      showPage("essen",document.getElementById("navEssen"));
-    });
-    container.appendChild(day);
-  }
-
-  if (isCurrentWeek) {
-    var weekday = new Date().toLocaleDateString("de-DE",{weekday:"long"});
-    document.getElementById("mealToday").textContent =
-      "Heute (" + weekday + "): " + (todayMeal || "Noch nichts geplant");
-  } else {
-    document.getElementById("mealToday").textContent =
-      "Wochenplanung für " + formatWeekRange(start);
-  }
+  var target=document.getElementById("mealToday");if(!target)return;
+  var today=localDateString(new Date());var meal=meals.find(function(item){return item.datum===today;});
+  var name=meal?getRecipeName(meal.rezept_id):"";if(meal&&!name&&meal.notiz)name=meal.notiz;
+  target.textContent=name?name:"Für heute ist noch nichts geplant. Im Wochenplan könnt ihr euer Abendessen festlegen.";
 }
 
 /* REZEPT-AUSWAHL */
@@ -3855,58 +3580,36 @@ function calendarCreateEventElement(event,extraClass) {
 function renderHomeCalendarToday() {
   var container = document.getElementById("homeCalendarToday");
   if (!container) return;
-  container.innerHTML = "";
-
+  container.replaceChildren();
   if (!calendarLoaded) {
     var loading = document.createElement("div");
-    loading.className = "calendar-event";
-    loading.textContent = calendarLoadError ?
-      "Kalender derzeit nicht verfügbar." : "Die heutigen Termine werden geladen …";
-    container.appendChild(loading);
-    return;
+    loading.className = "agenda-empty";
+    loading.textContent = calendarLoadError ? "Kalender derzeit nicht verfügbar." : "Die heutigen Termine werden geladen …";
+    container.appendChild(loading); return;
   }
-
   var todayKey = berlinDateKey(new Date().toISOString());
-  var todayEvents = calendarEvents.filter(function(event) {
-    return calendarEventOccursOn(event,todayKey);
-  }).sort(function(a,b) {
-    return calendarEventSortValue(a)-calendarEventSortValue(b);
-  });
-
+  var todayEvents = calendarEvents.filter(function(event) { return calendarEventOccursOn(event,todayKey); })
+    .sort(function(a,b) { return calendarEventSortValue(a)-calendarEventSortValue(b); });
   if (!todayEvents.length) {
-    var empty = document.createElement("div");
-    empty.className = "calendar-event";
-    empty.textContent = "Heute stehen keine Termine an.";
-    container.appendChild(empty);
-    return;
+    var empty = document.createElement("div"); empty.className = "agenda-empty";
+    empty.textContent = "Heute stehen keine Termine an."; container.appendChild(empty); return;
   }
-
   todayEvents.slice(0,4).forEach(function(event) {
-    var item = document.createElement("div");
-    item.className = "home-calendar-event";
+    var item = document.createElement("div"); item.className = "agenda-event";
+    var time = document.createElement("div"); time.className = "agenda-time";
+    time.textContent = calendarEventTimeLabel(event) || "Ganztägig";
+    var bar = document.createElement("span"); bar.className = "agenda-bar" + (calendarEventIsBirthday(event) ? " birthday" : "");
+    var content = document.createElement("div"); content.className = "agenda-content";
     var title = document.createElement("strong");
-    title.textContent = (calendarEventIsBirthday(event) ? "🎂 " : "") +
-      (event.titel || "Termin");
-    item.appendChild(title);
-
-    var details = [];
-    var time = calendarEventTimeLabel(event);
-    if (time) details.push(time);
-    if (event.ort) details.push("📍 " + event.ort);
-    if (details.length) {
-      var meta = document.createElement("small");
-      meta.textContent = details.join(" · ");
-      item.appendChild(meta);
-    }
-    container.appendChild(item);
+    title.textContent = (calendarEventIsBirthday(event) ? "🎂 " : "") + (event.titel || "Termin");
+    content.appendChild(title);
+    var details = []; if (event.ort) details.push("⌖ " + event.ort);
+    if (event.beschreibung) details.push(event.beschreibung);
+    if (details.length) { var meta=document.createElement("small");meta.textContent=details.join(" · ");content.appendChild(meta); }
+    var arrow=document.createElement("span");arrow.className="agenda-arrow";arrow.textContent="↗";
+    item.append(time,bar,content,arrow);container.appendChild(item);
   });
-
-  if (todayEvents.length > 4) {
-    var more = document.createElement("div");
-    more.className = "card-footer";
-    more.textContent = "+" + (todayEvents.length-4) + " weitere Termine";
-    container.appendChild(more);
-  }
+  if (todayEvents.length>4) { var more=document.createElement("div");more.className="agenda-more";more.textContent="+"+(todayEvents.length-4)+" weitere Termine";container.appendChild(more); }
 }
 
 async function loadCalendar() {
@@ -4850,56 +4553,20 @@ function renderTasks() {
 }
 
 function renderHomeTaskPreview() {
-  var target = document.getElementById("homeTaskPreview");
-  if (!target) return;
-  target.innerHTML = "";
-  var today = localDateString(new Date());
-  var weekEnd = new Date(mondayOfWeek(new Date()));
-  weekEnd.setDate(weekEnd.getDate()+6);
-  var endKey = localDateString(weekEnd);
-  var active = familyTasks.filter(function(t) { return t.aktiv; });
-  ["Papa","Mama","Gemeinsam"].forEach(function(who) {
-    var count = active.filter(function(t) { return t.zustaendig === who; }).length;
-    var row = document.createElement("div");
-    row.className = "task-home-row";
-    var label = document.createElement("span");
-    label.textContent = who === "Papa" ? "👨 Papa" : who === "Mama" ? "👩 Mama" : "👨‍👩‍👧 Gemeinsam";
-    var badge = document.createElement("span");
-    badge.className = "task-count";
-    badge.textContent = count + " offen";
-    row.appendChild(label);
-    row.appendChild(badge);
-    target.appendChild(row);
+  var target=document.getElementById("homeTaskPreview");if(!target)return;target.replaceChildren();
+  var today=localDateString(new Date());var weekEnd=new Date(mondayOfWeek(new Date()));weekEnd.setDate(weekEnd.getDate()+6);
+  var endKey=localDateString(weekEnd);var active=familyTasks.filter(function(task){return task.aktiv;});
+  [{value:"Papa",label:"Andy"},{value:"Mama",label:"Anne"},{value:"Gemeinsam",label:"Gemeinsam"}].forEach(function(person){
+    var count=active.filter(function(task){return task.zustaendig===person.value;}).length;
+    var row=document.createElement("div");row.className="task-home-row";
+    var label=document.createElement("span");label.textContent=person.label;
+    var badge=document.createElement("span");badge.className="task-count";badge.textContent=count+" offen";
+    row.append(label,badge);target.appendChild(row);
   });
-  var dueThisWeek = active.filter(function(t) { return t.faellig_am <= endKey; })
-    .sort(function(a,b) { return a.faellig_am.localeCompare(b.faellig_am); });
-  var heading = document.createElement("div");
-  heading.className = "card-footer";
-  heading.textContent = "Diese Woche fällig – einschließlich überfälliger Aufgaben";
-  target.appendChild(heading);
-  if (!dueThisWeek.length) {
-    var empty = document.createElement("div");
-    empty.className = "task-home-row";
-    empty.textContent = "Diese Woche ist alles erledigt. 🎉";
-    target.appendChild(empty);
-  } else {
-    dueThisWeek.slice(0,4).forEach(function(task) {
-      var row = document.createElement("div");
-      row.className = "task-home-row";
-      var left = document.createElement("span");
-      left.textContent = task.titel;
-      var right = document.createElement("span");
-      right.textContent = task.faellig_am < today ? "Überfällig" : taskDateLabel(task.faellig_am);
-      row.appendChild(left);
-      row.appendChild(right);
-      target.appendChild(row);
-    });
-    if (dueThisWeek.length > 4) {
-      var more = document.createElement("small");
-      more.textContent = "und " + (dueThisWeek.length-4) + " weitere …";
-      target.appendChild(more);
-    }
-  }
+  var due=active.filter(function(task){return task.faellig_am<=endKey;}).sort(function(a,b){return a.faellig_am.localeCompare(b.faellig_am);});
+  var heading=document.createElement("div");heading.className="task-home-subheading";heading.textContent="Diese Woche fällig";target.appendChild(heading);
+  if(!due.length){var empty=document.createElement("div");empty.className="task-home-row task-home-empty";empty.textContent="Diese Woche ist alles erledigt. 🎉";target.appendChild(empty);}
+  else due.slice(0,3).forEach(function(task){var row=document.createElement("div");row.className="task-home-row task-home-due";var left=document.createElement("span");left.textContent=task.titel;var right=document.createElement("small");right.textContent=task.faellig_am<today?"Überfällig":taskDateLabel(task.faellig_am);row.append(left,right);target.appendChild(row);});
 }
 
 function setTaskTab(tab) {
