@@ -2395,9 +2395,9 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
     <div class="brand-icon">🔐</div>
     <h2 style="margin-top:15px">Willkommen zurück!</h2>
     <p>Bitte meldet euch mit eurem Familienkonto an.</p>
-    <form id="loginForm" autocomplete="on">
+    <form id="loginForm">
       <label for="email">E-Mail-Adresse</label>
-      <input id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <input id="email" type="email" autocomplete="username" required>
       <label for="password">Passwort</label>
       <input id="password" type="password" autocomplete="current-password" required>
       <button class="action-btn primary" id="loginButton" type="submit">Anmelden</button>
@@ -5573,11 +5573,11 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=11", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=12", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
-          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v11")) {
+          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v12")) {
             sessionStorage.setItem("familienzentrale-sw-reloaded-v11","1");
             window.location.reload();
           }
