@@ -5583,12 +5583,12 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=9", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=10", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
-          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v9")) {
-            sessionStorage.setItem("familienzentrale-sw-reloaded-v4","1");
+          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v10")) {
+            sessionStorage.setItem("familienzentrale-sw-reloaded-v10","1");
             window.location.reload();
           }
         }, {once:true});
