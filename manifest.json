@@ -12,7 +12,7 @@
   "theme_color": "#F7F3E7",
   "icons": [
     {
-      "src": "./icons/family-tree-heart.svg",
+      "src": "./icons/family-tree-heart.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
