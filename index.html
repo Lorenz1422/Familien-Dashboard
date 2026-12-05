@@ -1428,10 +1428,14 @@ nav#mainNav button:active { transform:none; }
 .shopping-item-actions button { min-width:32px; min-height:32px; }
 .solar-status.error { background:#f5ece7; border-color:#eadbd2; color:#96584d; }
 .tasks-tab { cursor:pointer; }
+
+#demoBanner{position:relative;z-index:30;margin:-22px -22px 14px;padding:8px 18px;text-align:center;background:#405846;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.15px}
+@media(max-width:600px){#demoBanner{margin:-14px -14px 12px;font-size:9px;letter-spacing:.65px}}
 </style>
 </head>
 
 <body>
+<div id="demoBanner" role="status">VORSCHAU · AUSSCHLIESSLICH SYNTHETISCHE TESTDATEN · GETRENNT VOM LIVE-SYSTEM</div>
 
 <header>
   <div class="brand">
@@ -2011,8 +2015,10 @@ nav#mainNav button:active { transform:none; }
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* SUPABASE – öffentliche Projektverbindung */
-var SUPABASE_URL = "https://thdnhxuxtobiekwepiir.supabase.co";
-var SUPABASE_KEY = "sb_publishable_1rXcSDJKZAht9PUUSOuZmg_3V8IoTmb";
+var SUPABASE_URL = "https://vfieajzqktzraqtdkesz.supabase.co";
+var SUPABASE_KEY = "sb_publishable__XfdLbOBf6CpmiIeL9p5GQ_OSJ3akZm";
+var DEMO_MODE = true;
+var DEMO_USER_ID = "11111111-1111-4111-8111-111111111111";
 var supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 var currentUser = null;
@@ -2227,10 +2233,12 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
 });
 
 document.getElementById("logoutButton").addEventListener("click",async function() {
+  if (DEMO_MODE) return;
   await supabaseClient.auth.signOut();
 });
 
 supabaseClient.auth.onAuthStateChange(function(event,session) {
+  if (DEMO_MODE) return;
   if (event === "SIGNED_OUT" || event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "TOKEN_REFRESHED") {
     setTimeout(function() {
       handleSession(session);
@@ -4651,6 +4659,7 @@ document.getElementById("taskDueDate").value = localDateString(new Date());
 
 /* LIVE-SYNCHRONISIERUNG */
 function setupRealtime() {
+  if (DEMO_MODE) return;
   if (realtimeChannel) {
     supabaseClient.removeChannel(realtimeChannel);
   }
@@ -4695,6 +4704,16 @@ function setupRealtime() {
 }
 
 /* START */
+if (DEMO_MODE) {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("logoutButton").classList.add("hidden");
+  document.getElementById("accountEmail").textContent = "Demo-Vorschau · Testdaten";
+  document.getElementById("calendarSyncButton").disabled = true;
+  document.getElementById("calendarSyncButton").textContent = "Apple-Sync in der Vorschau deaktiviert";
+  document.getElementById("dieselStationsButton").disabled = true;
+  currentUser = {id:DEMO_USER_ID,email:"Demo-Vorschau"};
+  setTimeout(function() { handleSession({user:currentUser}); },0);
+}
 updateClock();
 setInterval(updateClock,1000);
 loadWeather();
