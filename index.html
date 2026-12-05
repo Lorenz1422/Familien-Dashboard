@@ -2072,6 +2072,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
  nav#mainNav button{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;width:100%!important;min-height:34px!important;padding:7px 8px!important;gap:8px!important;font-size:10px!important;text-align:left!important}
  nav#mainNav button .nav-ico{width:17px!important;min-width:17px!important;font-size:13px!important}
  nav#mainNav .nav-side-note{display:block!important;margin-top:auto!important;padding:10px 7px 3px!important;font-size:9px!important}
+ nav#mainNav .nav-side-note{font-family:Georgia,"Times New Roman",serif!important;font-size:11px!important;line-height:1.45!important;font-style:italic!important;color:#d9e1d5!important;overflow-wrap:anywhere!important}
  #appView{display:block!important;width:calc(100% - 168px)!important;max-width:none!important;margin:0 0 0 168px!important;padding:10px 12px 20px!important;box-sizing:border-box!important;min-width:0!important}
  body{padding-bottom:0!important}
  .home-hero{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;margin:0 0 8px!important}
@@ -2470,7 +2471,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   <button id="navEinkaufen" onclick="showPage('einkaufen',this)"><span class="nav-ico">🛒</span><span>Einkauf</span></button>
   <button id="navEssen" onclick="showPage('essen',this)"><span class="nav-ico">♨</span><span>Essen & Rezepte</span></button>
 
-  <div class="nav-side-note">Ein guter Tag beginnt<br>mit einem guten Überblick.</div>
+  <div class="nav-side-note" id="navSideQuote">Ein guter Tag beginnt<br>mit einem guten Überblick.</div>
   
 </nav>
 
@@ -4998,6 +4999,32 @@ function setupRealtime() {
     .subscribe();
 }
 
+/* Zufälliger Familiengedanke im Querformat */
+(function(){
+  var quoteBox=document.getElementById("navSideQuote");
+  if(!quoteBox)return;
+  var quotes=[
+    "Familie ist dort, wo das Herz zuhause ist.",
+    "Liebe macht aus einem Haus ein Zuhause.",
+    "Das größte Glück steckt oft in den kleinen gemeinsamen Momenten.",
+    "Zusammen ist man weniger allein.",
+    "Glück wächst, wenn man es miteinander teilt.",
+    "Eine Familie hält zusammen – auch wenn der Alltag turbulent ist.",
+    "Die schönsten Erinnerungen entstehen meistens ganz nebenbei.",
+    "Zuhause ist kein Ort, sondern ein Gefühl.",
+    "Liebe zeigt sich oft in den kleinen Dingen.",
+    "Gemeinsam lachen ist ein Stück Familienglück.",
+    "Nicht jeder Tag ist leicht. Zusammen schaffen wir ihn trotzdem.",
+    "Zeit miteinander ist das schönste Geschenk."
+  ];
+  var landscape=window.matchMedia("(orientation:landscape) and (max-height:600px) and (max-width:1100px)").matches;
+  if(landscape){
+    var quote=quotes[Math.floor(Math.random()*quotes.length)];
+    quoteBox.textContent="„"+quote+"“";
+    quoteBox.setAttribute("aria-label","Familiengedanke des Tages");
+  }
+})();
+ 
 /* START */
 updateClock();
 setInterval(updateClock,1000);
