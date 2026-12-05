@@ -2380,6 +2380,22 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 }
 
 
+
+/* Login/PWA: Querformat-Sperre nur auf dem Dashboard anwenden, nicht beim Anmelden. */
+@media screen and (pointer:coarse) and (min-width:700px) and (max-width:1400px) and (min-height:600px) and (orientation:landscape){
+  html.logged-out,body.logged-out{
+    height:auto!important;min-height:100%!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+  }
+  body.logged-out{padding:0 0 32px!important;-webkit-overflow-scrolling:touch!important}
+  body.logged-out #loginView:not(.hidden){
+    display:block!important;position:relative!important;
+    width:auto!important;max-width:440px!important;
+    margin:24px auto!important;padding:0 16px 32px!important;
+    overflow:visible!important;z-index:10000!important;
+  }
+  body.logged-out #loginView .login-card{position:relative!important;z-index:10001!important}
+}
 </style>
 </head>
 
@@ -2893,12 +2909,16 @@ function loadWeather() {
 
 /* ANMELDUNG UND FAMILIENZUGRIFF */
 function showLoggedOut() {
+  document.documentElement.classList.add("logged-out");
+  document.body.classList.add("logged-out");
   document.getElementById("loginView").classList.remove("hidden");
   document.getElementById("appView").classList.add("hidden");
   document.getElementById("mainNav").classList.add("hidden");
 }
 
 function showLoggedIn() {
+  document.documentElement.classList.remove("logged-out");
+  document.body.classList.remove("logged-out");
   document.getElementById("loginView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
   document.getElementById("mainNav").classList.remove("hidden");
