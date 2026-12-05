@@ -2714,6 +2714,7 @@ document.getElementById("closeRecipeDetailButton").addEventListener("click",func
 
 /* REZEPTE ANZEIGEN, SUCHEN UND FILTERN */
 function renderRecipes() {
+  renderHomeRecipePreview();
   var list = document.getElementById("recipeList");
   if (!list) return;
   list.innerHTML = "";
@@ -3711,7 +3712,73 @@ function shoppingStoreValue() {
   return selected;
 }
 
+function renderHomeShoppingPreview() {
+  var count = document.getElementById("homeShoppingCount");
+  var list = document.getElementById("homeShoppingPreview");
+  if (!count || !list) return;
+  var openItems = shoppingItems.filter(function(item) { return !item.erledigt; });
+  count.textContent = openItems.length + (openItems.length === 1 ? " Artikel offen" : " Artikel offen");
+  list.innerHTML = "";
+  if (!openItems.length) {
+    var empty = document.createElement("div");
+    empty.className = "home-preview-empty";
+    empty.textContent = shoppingItems.length ? "Alles auf der Einkaufsliste ist erledigt." : "Noch keine Artikel eingetragen.";
+    list.appendChild(empty);
+    return;
+  }
+  openItems.slice(0,4).forEach(function(item) {
+    var row = document.createElement("div");
+    row.className = "home-preview-row";
+    var name = document.createElement("span");
+    name.textContent = item.artikel;
+    var category = document.createElement("span");
+    category.textContent = item.kategorie || "Sonstiges";
+    row.appendChild(name);
+    row.appendChild(category);
+    list.appendChild(row);
+  });
+  if (openItems.length > 4) {
+    var more = document.createElement("div");
+    more.className = "home-preview-empty";
+    more.textContent = "und " + (openItems.length-4) + " weitere Artikel …";
+    list.appendChild(more);
+  }
+}
+
+function renderHomeRecipePreview() {
+  var count = document.getElementById("homeRecipeCount");
+  var list = document.getElementById("homeRecipePreview");
+  if (!count || !list) return;
+  count.textContent = recipes.length + (recipes.length === 1 ? " gespeichertes Rezept" : " gespeicherte Rezepte");
+  list.innerHTML = "";
+  if (!recipes.length) {
+    var empty = document.createElement("div");
+    empty.className = "home-preview-empty";
+    empty.textContent = "Legt eure ersten Lieblingsrezepte an.";
+    list.appendChild(empty);
+    return;
+  }
+  recipes.slice(0,3).forEach(function(recipe) {
+    var row = document.createElement("div");
+    row.className = "home-preview-row";
+    var name = document.createElement("span");
+    name.textContent = recipe.name || "Rezept ohne Namen";
+    var favorite = document.createElement("span");
+    favorite.textContent = recipe.favorit ? "★ Favorit" : "Rezept";
+    row.appendChild(name);
+    row.appendChild(favorite);
+    list.appendChild(row);
+  });
+  if (recipes.length > 3) {
+    var more = document.createElement("div");
+    more.className = "home-preview-empty";
+    more.textContent = "und " + (recipes.length-3) + " weitere Rezepte …";
+    list.appendChild(more);
+  }
+}
+
 function renderShoppingList() {
+  renderHomeShoppingPreview();
   var container = document.getElementById("shoppingList");
   if (!container) return;
   container.innerHTML = "";
