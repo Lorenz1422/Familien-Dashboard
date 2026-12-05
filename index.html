@@ -138,6 +138,150 @@ p { line-height:1.45; margin:8px 0; font-size:14px; }
 .diesel-station-price { font-weight:800; font-size:15px; }
 .diesel-stations-meta { margin-top:8px; font-size:10px; opacity:.8; }
 
+/* FAHRZEUGKARTEN · ORGANIC EDITORIAL */
+.car-card {
+  grid-column:1 / -1;
+  background:#fbfaf6;
+  border:1px solid rgba(57,72,59,.07);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 12px 32px rgba(48,61,51,.06);
+  min-width:0;
+}
+.car-card > .card-label {
+  color:#7a8579;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+.car-card > h2 {
+  color:#28362f;
+  font:500 23px Georgia,"Times New Roman",serif;
+  margin:4px 0 15px;
+}
+.vehicle-showcase {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.vehicle-tile {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e6e3da;
+  border-radius:18px;
+  background:#fffefa;
+}
+.vehicle-photo {
+  height:142px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:linear-gradient(180deg,#f3f1eb 0%,#e9e8e1 100%);
+}
+.vehicle-photo img {
+  display:block;
+  width:100%;
+  height:100%;
+  padding:8px 10px 4px;
+  object-fit:contain;
+  object-position:center;
+  mix-blend-mode:multiply;
+  filter:drop-shadow(0 8px 7px rgba(40,50,43,.12));
+}
+.vehicle-tile-body { padding:14px; }
+.vehicle-tile-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:8px;
+  margin-bottom:12px;
+}
+.vehicle-tile-head h3 {
+  margin:0;
+  color:#28362f;
+  font:500 19px Georgia,"Times New Roman",serif;
+}
+.vehicle-updated {
+  flex:0 0 auto;
+  color:#8a8e83;
+  font-size:10px;
+  white-space:nowrap;
+  padding-top:4px;
+}
+.vehicle-metrics {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+.vehicle-metric {
+  min-width:0;
+  padding:10px;
+  border-radius:12px;
+  background:#f3f4ee;
+}
+.vehicle-metric small {
+  display:block;
+  color:#7d847b;
+  font-size:10px;
+  line-height:1.3;
+}
+.vehicle-metric strong {
+  display:block;
+  margin-top:4px;
+  color:#28362f;
+  font-size:18px;
+  font-weight:650;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.vehicle-level-track {
+  height:5px;
+  margin-top:8px;
+  border-radius:99px;
+  background:#e2e5dc;
+  overflow:hidden;
+}
+.vehicle-level-fill {
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:#84977f;
+  transition:width .25s ease;
+}
+.vehicle-live-note {
+  min-height:30px;
+  margin-top:10px;
+  color:#7d847b;
+  font-size:11px;
+  line-height:1.4;
+}
+.vehicle-tile .action-btn {
+  width:100%;
+  margin-top:8px;
+  font-size:12px;
+  padding:10px 12px;
+}
+.vehicle-tile .diesel-stations-result { color:#536354; }
+.vehicle-data-foot {
+  margin-top:12px;
+  color:#8a8e83;
+  font-size:10px;
+}
+@media(max-width:600px) {
+  .car-card { padding:14px; }
+  .vehicle-showcase { gap:9px; }
+  .vehicle-photo { height:92px; }
+  .vehicle-tile-body { padding:10px; }
+  .vehicle-tile-head { display:block; margin-bottom:9px; }
+  .vehicle-tile-head h3 { font-size:16px; }
+  .vehicle-updated { display:block; padding-top:3px; }
+  .vehicle-metrics { gap:6px; }
+  .vehicle-metric { padding:8px; }
+  .vehicle-metric strong { font-size:15px; }
+  .vehicle-live-note { font-size:10px; min-height:38px; }
+}
+
 
 nav {
   display:flex; justify-content:space-around; gap:7px;
@@ -839,41 +983,68 @@ a { color:#655B50; overflow-wrap:anywhere; }
         </div>
       </div>
 
-      <div class="card car-card">
-        <div class="card-label">Unsere Fahrzeuge</div>
-        <h2>🚗 Familienautos</h2>
-        <div class="vehicle-status-list">
-          <div class="vehicle-status-item">
-            <div class="vehicle-status-heading">
-              <strong>⚡ Škoda Elroq</strong>
-              <span id="elroqVehicleUpdated">–</span>
+      <section class="card car-card">
+        <div class="card-label">Mobilität · Unsere Fahrzeuge</div>
+        <h2>Unterwegs mit der Familie</h2>
+        <div class="vehicle-showcase">
+          <article class="vehicle-tile">
+            <div class="vehicle-photo">
+              <img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.06.jpeg" alt="Škoda Elroq">
             </div>
-            <div class="vehicle-status-values">
-              <div><small>Batterie</small><strong id="elroqSoc">–</strong></div>
-              <div><small>Reichweite</small><strong id="elroqRange">–</strong></div>
-              <div><small>Ladeleistung</small><strong id="elroqChargePower">–</strong></div>
+            <div class="vehicle-tile-body">
+              <div class="vehicle-tile-head">
+                <h3>Škoda Elroq</h3>
+                <span class="vehicle-updated" id="elroqVehicleUpdated">–</span>
+              </div>
+              <div class="vehicle-metrics">
+                <div class="vehicle-metric">
+                  <small>Akku</small>
+                  <strong id="elroqSoc">–</strong>
+                  <div class="vehicle-level-track"><span class="vehicle-level-fill" id="elroqSocBar"></span></div>
+                </div>
+                <div class="vehicle-metric">
+                  <small>Reichweite</small>
+                  <strong id="elroqRange">–</strong>
+                </div>
+                <div class="vehicle-metric hidden" id="elroqChargePowerWrap">
+                  <small>Ladeleistung</small>
+                  <strong id="elroqChargePower">–</strong>
+                </div>
+              </div>
+              <div class="vehicle-live-note" id="elroqChargeState">Fahrzeugdaten werden geladen …</div>
             </div>
-            <div class="vehicle-status-note" id="elroqChargeState">Fahrzeugdaten werden geladen …</div>
-          </div>
-          <div class="vehicle-status-item">
-            <div class="vehicle-status-heading">
-              <strong>⛽ Škoda Superb</strong>
-              <span id="superbVehicleUpdated">–</span>
+          </article>
+          <article class="vehicle-tile">
+            <div class="vehicle-photo">
+              <img src="icons/WhatsApp%20Image%202026-12-05%20at%2017.19.25.jpeg" alt="Škoda Superb">
             </div>
-            <div class="vehicle-status-values">
-              <div><small>Tank</small><strong id="superbFuel">–</strong></div>
-              <div><small>Reichweite</small><strong id="superbRange">–</strong></div>
+            <div class="vehicle-tile-body">
+              <div class="vehicle-tile-head">
+                <h3>Škoda Superb</h3>
+                <span class="vehicle-updated" id="superbVehicleUpdated">–</span>
+              </div>
+              <div class="vehicle-metrics">
+                <div class="vehicle-metric">
+                  <small>Tank</small>
+                  <strong id="superbFuel">–</strong>
+                  <div class="vehicle-level-track"><span class="vehicle-level-fill" id="superbFuelBar"></span></div>
+                </div>
+                <div class="vehicle-metric">
+                  <small>Reichweite</small>
+                  <strong id="superbRange">–</strong>
+                </div>
+              </div>
+              <div class="vehicle-live-note" id="dieselAdvisorHint">Tankstellen-Suche wird anhand der Reichweite freigeschaltet.</div>
+              <button class="action-btn" id="dieselStationsButton" type="button"
+                onclick="loadDieselStations()" disabled>
+                Günstige Dieselpreise anzeigen
+              </button>
+              <div id="dieselStationsResult" class="diesel-stations-result" aria-live="polite"></div>
             </div>
-            <div class="vehicle-status-note" id="dieselAdvisorHint">Tankstellen-Suche wird anhand der Reichweite freigeschaltet.</div>
-            <button class="action-btn" id="dieselStationsButton" type="button"
-              style="margin-top:10px;width:100%" onclick="loadDieselStations()" disabled>
-              ⛽ Günstige Dieselpreise anzeigen
-            </button>
-            <div id="dieselStationsResult" class="diesel-stations-result" aria-live="polite"></div>
-          </div>
+          </article>
         </div>
-        <div class="card-footer" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
-      </div>
+        <div class="vehicle-data-foot" id="vehicleDataStatus">Fahrzeugdaten werden geladen …</div>
+      </section>
  
       <div class="card solar-home-card">
         <div class="card-label">Unsere Energie · Sungrow</div>
@@ -1596,14 +1767,34 @@ async function loadVehicleData() {
 
     set("elroqSoc", elroq ? vehicleNumber(elroq.ladestand_prozent, "%") : "–");
     set("elroqRange", elroq ? vehicleNumber(elroq.reichweite_km, "km") : "–");
-    set("elroqChargePower", elroq ? vehicleNumber(elroq.ladeleistung_kw, "kW", 1) : "–");
+    var chargePower = elroq && elroq.ladeleistung_kw !== null && elroq.ladeleistung_kw !== ""
+      ? Number(elroq.ladeleistung_kw) : NaN;
+    var isCharging = Number.isFinite(chargePower) && chargePower > 0.05;
+    var chargePowerWrap = document.getElementById("elroqChargePowerWrap");
+    if (chargePowerWrap) chargePowerWrap.classList.toggle("hidden", !isCharging);
+    set("elroqChargePower", isCharging ? vehicleNumber(chargePower, "kW", 1) : "–");
     set("elroqVehicleUpdated", elroq ? vehicleUpdated(elroq.abgerufen_am) : "Noch keine Daten");
     set("elroqChargeState", elroq
-      ? (elroq.stecker_status === "CONNECTED" ? "Ladekabel verbunden" : "Ladekabel nicht angeschlossen")
+      ? (isCharging
+          ? "Lädt gerade · tatsächliche Ladeleistung"
+          : (elroq.stecker_status === "CONNECTED" ? "Angeschlossen · lädt aktuell nicht" : "Ladekabel nicht angeschlossen"))
       : "Noch keine Fahrzeugdaten gespeichert");
+
+    var elroqSocBar = document.getElementById("elroqSocBar");
+    if (elroqSocBar) {
+      var elroqSocValue = elroq && elroq.ladestand_prozent !== null ? Number(elroq.ladestand_prozent) : NaN;
+      elroqSocBar.style.width = Number.isFinite(elroqSocValue)
+        ? Math.max(0,Math.min(100,elroqSocValue)) + "%" : "0%";
+    }
 
     set("superbFuel", superb ? vehicleNumber(superb.tankstand_prozent, "%") : "–");
     set("superbRange", superb ? vehicleNumber(superb.reichweite_km, "km") : "–");
+    var superbFuelBar = document.getElementById("superbFuelBar");
+    if (superbFuelBar) {
+      var superbFuelValue = superb && superb.tankstand_prozent !== null ? Number(superb.tankstand_prozent) : NaN;
+      superbFuelBar.style.width = Number.isFinite(superbFuelValue)
+        ? Math.max(0,Math.min(100,superbFuelValue)) + "%" : "0%";
+    }
     updateDieselStationsButton(superb ? superb.reichweite_km : null);
     set("superbVehicleUpdated", superb ? vehicleUpdated(superb.abgerufen_am) : "Noch keine Daten");
 
