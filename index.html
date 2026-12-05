@@ -2118,6 +2118,70 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
  .meal-planner-day{min-width:0!important;min-height:60px!important;padding:4px 2px!important}
  .meal-planner-day small{font-size:8px!important;line-height:1.15!important}
 }
+
+/* iPad / Tablet: eigenständiges Layout, ohne die iPhone-Regeln zu verändern */
+@media screen and (min-width:601px) and (max-width:1100px) and (min-height:601px){
+  html,body{min-height:100%;overflow-x:hidden}
+  nav#mainNav{
+    position:fixed!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;
+    width:190px!important;min-width:190px!important;height:100dvh!important;min-height:0!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+    padding:16px 11px!important;gap:4px!important;overflow-y:auto!important;border-radius:0!important;z-index:100;
+  }
+  nav#mainNav::before{display:block!important;padding:6px 8px 16px!important;margin-bottom:8px!important;font-size:13px!important}
+  nav#mainNav .nav-section-label{display:block!important;padding:8px 8px 4px!important;font-size:9px!important}
+  nav#mainNav button{display:flex!important;flex:0 0 auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;width:100%!important;min-height:42px!important;padding:10px 9px!important;font-size:12px!important;text-align:left!important}
+  nav#mainNav button .nav-ico{width:20px!important;min-width:20px!important;font-size:15px!important}
+  nav#mainNav .nav-side-note{display:block!important;margin-top:auto!important;padding:14px 8px 6px!important;font-size:11px!important;line-height:1.5!important}
+  #appView{width:calc(100% - 190px)!important;max-width:none!important;margin:0 0 0 190px!important;padding:24px 20px 42px!important;box-sizing:border-box!important;min-width:0!important}
+  .home-hero{display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;margin-bottom:18px!important}
+  .home-hero-copy{min-width:0!important;flex:1 1 auto!important}
+  .home-hero h2{font-size:clamp(27px,3.8vw,38px)!important;line-height:1.08!important}
+  .home-hero p{font-size:12px!important}
+  .home-hero-side{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important}
+  .home-clock{font-size:25px!important}
+  .home-button{width:36px!important;height:36px!important}
+  .home-date-pill{display:inline-flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;margin-top:8px!important;padding:7px 10px!important;font-size:10px!important}
+  .home-section-heading{margin:12px 0!important}
+  .dashboard.editorial-dashboard{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:13px!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+  .dashboard.editorial-dashboard>.card{grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;padding:15px!important;box-sizing:border-box!important;overflow:hidden!important}
+  .dashboard.editorial-dashboard .calendar-home-card{grid-column:1/-1!important;grid-row:auto!important}
+  .dashboard.editorial-dashboard .tasks-home-card{grid-column:1!important;grid-row:auto!important}
+  .dashboard.editorial-dashboard .shopping-home-card{grid-column:2!important;grid-row:auto!important}
+  .dashboard.editorial-dashboard .home-meal-card{grid-column:1/-1!important;grid-row:auto!important;min-height:125px!important}
+  .dashboard.editorial-dashboard h2{font-size:19px!important}
+  .dashboard.editorial-dashboard .action-btn{white-space:normal!important}
+  .home-vehicles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important;width:100%!important}
+  .home-vehicles>*{min-width:0!important;width:100%!important}
+  .home-vehicles .vehicle-photo{height:125px!important}
+  .home-vehicles .vehicle-tile-body{padding:13px!important}
+  .home-vehicles .vehicle-tile-head h3{font-size:17px!important}
+  .home-pv-card{min-width:0!important}
+}
+@media screen and (min-width:601px) and (max-width:1100px) and (min-height:601px) and (orientation:landscape){
+  #appView{padding:20px 22px 36px!important}
+  .dashboard.editorial-dashboard{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:12px!important}
+  .dashboard.editorial-dashboard .calendar-home-card{grid-column:1!important;grid-row:1 / span 2!important}
+  .dashboard.editorial-dashboard .tasks-home-card{grid-column:2!important;grid-row:1!important}
+  .dashboard.editorial-dashboard .shopping-home-card{grid-column:2!important;grid-row:2!important}
+  .dashboard.editorial-dashboard .home-meal-card{grid-column:1 / -1!important;grid-row:3!important}
+  .home-vehicles .vehicle-photo{height:115px!important}
+}
+@media screen and (min-width:601px) and (max-width:900px) and (min-height:601px) and (orientation:portrait){
+  #appView{padding:20px 17px 36px!important}
+  .dashboard.editorial-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
+  .dashboard.editorial-dashboard .calendar-home-card{grid-column:1/-1!important;grid-row:auto!important}
+  .dashboard.editorial-dashboard .tasks-home-card{grid-column:1!important}
+  .dashboard.editorial-dashboard .shopping-home-card{grid-column:2!important}
+  .dashboard.editorial-dashboard .home-meal-card{grid-column:1/-1!important;grid-row:auto!important}
+  .home-vehicles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  .home-vehicles .vehicle-photo{height:105px!important}
+  .home-vehicles .vehicle-tile-body{padding:11px!important}
+  .home-vehicles .vehicle-metrics{gap:6px!important}
+  .home-vehicles .vehicle-metric{padding:8px!important}
+  .home-vehicles .vehicle-metric strong{font-size:15px!important}
+}
+
 </style>
 </head>
 
