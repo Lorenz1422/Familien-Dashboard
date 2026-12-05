@@ -1128,6 +1128,27 @@ nav#mainNav button:active { transform:none; }
   .card,.calendar-card { border-radius:18px; }
 }
 
+
+/* HOMEPAGE GRID · responsive Organic Editorial layout */
+.dashboard {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.dashboard > .meal-card,
+.dashboard > .car-card { grid-column:1 / -1; }
+.dashboard > .solar-home-card,
+.dashboard > .charger-advisor-card { grid-column:span 1; }
+@media(max-width:900px) {
+  .dashboard { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .dashboard { grid-template-columns:1fr; gap:13px; }
+  .dashboard > .meal-card,
+  .dashboard > .car-card,
+  .dashboard > .solar-home-card,
+  .dashboard > .charger-advisor-card { grid-column:auto; }
+  .vehicle-showcase { grid-template-columns:1fr; }
+}
 </style>
 </head>
 
@@ -1196,7 +1217,6 @@ nav#mainNav button:active { transform:none; }
         </div>
         <button class="action-btn task-home-more" type="button" onclick="showPage('aufgaben',document.getElementById('navAufgaben'))">Aufgaben ansehen →</button>
       </div>
-</div>
 
       <div class="card meal-card">
         <div class="meal-header">
