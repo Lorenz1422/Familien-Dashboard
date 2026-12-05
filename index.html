@@ -2158,28 +2158,42 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   .home-vehicles .vehicle-tile-head h3{font-size:17px!important}
   .home-pv-card{min-width:0!important}
 }
+/* iPad quer: Inhalte bekommen bewusst mehr Breite */
 @media screen and (min-width:601px) and (max-width:1100px) and (min-height:601px) and (orientation:landscape){
-  #appView{padding:20px 22px 36px!important}
-  .dashboard.editorial-dashboard{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;gap:12px!important}
+  nav#mainNav{width:168px!important;min-width:168px!important;padding:14px 9px!important}
+  #appView{width:calc(100% - 168px)!important;margin-left:168px!important;padding:18px 18px 32px!important}
+  .dashboard.editorial-dashboard{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important}
+  .dashboard.editorial-dashboard>.card{padding:17px!important}
   .dashboard.editorial-dashboard .calendar-home-card{grid-column:1!important;grid-row:1 / span 2!important}
   .dashboard.editorial-dashboard .tasks-home-card{grid-column:2!important;grid-row:1!important}
   .dashboard.editorial-dashboard .shopping-home-card{grid-column:2!important;grid-row:2!important}
   .dashboard.editorial-dashboard .home-meal-card{grid-column:1 / -1!important;grid-row:3!important}
-  .home-vehicles .vehicle-photo{height:115px!important}
+  .home-vehicles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  .home-vehicles .vehicle-photo{height:130px!important}
 }
+/* iPad hochkant: keine schmalen Zweispalten-Kacheln mehr */
 @media screen and (min-width:601px) and (max-width:900px) and (min-height:601px) and (orientation:portrait){
-  #appView{padding:20px 17px 36px!important}
-  .dashboard.editorial-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important}
-  .dashboard.editorial-dashboard .calendar-home-card{grid-column:1/-1!important;grid-row:auto!important}
-  .dashboard.editorial-dashboard .tasks-home-card{grid-column:1!important}
-  .dashboard.editorial-dashboard .shopping-home-card{grid-column:2!important}
-  .dashboard.editorial-dashboard .home-meal-card{grid-column:1/-1!important;grid-row:auto!important}
-  .home-vehicles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
-  .home-vehicles .vehicle-photo{height:105px!important}
-  .home-vehicles .vehicle-tile-body{padding:11px!important}
-  .home-vehicles .vehicle-metrics{gap:6px!important}
-  .home-vehicles .vehicle-metric{padding:8px!important}
-  .home-vehicles .vehicle-metric strong{font-size:15px!important}
+  nav#mainNav{width:156px!important;min-width:156px!important;padding:12px 8px!important}
+  nav#mainNav button{font-size:11px!important;gap:8px!important;padding:9px 7px!important}
+  #appView{width:calc(100% - 156px)!important;margin-left:156px!important;padding:18px 14px 32px!important}
+  .home-hero{align-items:flex-start!important;gap:9px!important}
+  .home-hero h2{font-size:clamp(23px,4vw,30px)!important}
+  .home-hero-side{gap:6px!important}
+  .home-clock{font-size:21px!important}
+  .dashboard.editorial-dashboard{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .dashboard.editorial-dashboard>.card,
+  .dashboard.editorial-dashboard .calendar-home-card,
+  .dashboard.editorial-dashboard .tasks-home-card,
+  .dashboard.editorial-dashboard .shopping-home-card,
+  .dashboard.editorial-dashboard .home-meal-card{grid-column:1!important;grid-row:auto!important;width:100%!important;min-width:0!important;padding:16px!important}
+  .dashboard.editorial-dashboard .calendar-home-card{min-height:0!important}
+  .home-vehicles{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .home-vehicles .vehicle-photo{height:165px!important}
+  .home-vehicles .vehicle-tile-body{padding:15px!important}
+  .home-vehicles .vehicle-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .home-vehicles .vehicle-metric{padding:10px!important}
+  .home-vehicles .vehicle-metric strong{font-size:17px!important}
+  .home-pv-card{padding:16px!important}
 }
 
 </style>
