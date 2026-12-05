@@ -2492,10 +2492,14 @@ function updateClock() {
   var now = new Date();
   document.getElementById("clock").textContent =
     now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
-  document.getElementById("date").textContent =
-    now.toLocaleDateString("de-DE",{
-      weekday:"long",day:"numeric",month:"long",year:"numeric"
-    });
+  var fullDate = now.toLocaleDateString("de-DE",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+  document.getElementById("date").textContent = fullDate;
+  var homeDate = document.getElementById("homeDateLabel");
+  if (homeDate) homeDate.textContent = now.toLocaleDateString("de-DE",{
+    day:"2-digit",month:"long",year:"numeric"
+  });
 }
 
 /* NAVIGATION */
@@ -2559,10 +2563,14 @@ function loadWeather() {
     else if (code >= 85 && code <= 86) { icon="🌨️"; description="Schneeschauer"; }
     else if (code >= 95) { icon="⛈️"; description="Gewitter"; }
 
-    weatherElement.textContent =
-      icon + " " + Math.round(current.temperature_2m) + " °C · " + description;
+    var weatherText = icon + " " + Math.round(current.temperature_2m) + " °C · " + description;
+    weatherElement.textContent = weatherText;
+    var homeWeather = document.getElementById("homeWeatherInline");
+    if (homeWeather) homeWeather.textContent = weatherText;
   }).catch(function() {
     weatherElement.textContent = "🌤️ Wetter gerade nicht verfügbar";
+    var homeWeather = document.getElementById("homeWeatherInline");
+    if (homeWeather) homeWeather.textContent = "Wetter nicht verfügbar";
   });
 }
 
