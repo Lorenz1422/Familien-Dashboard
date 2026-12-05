@@ -1355,7 +1355,7 @@ nav#mainNav button:active { transform:none; }
 .task-card-title { color:#344b3d; font:500 17px Georgia,"Times New Roman",serif; }
 .task-card-meta,.task-card-description { color:#7b877a; }
 .task-card-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
-.task-card-actions button { border:1px solid #e0e3da; border-radius:9px; background:#e8ece4; color:#435747; padding:8px 10px; font:600 11px inherit; }
+.task-card-actions button { border:1px solid #e0e3da; border-radius:9px; background:#e8ece4; color:#435747; padding:8px 10px; font-family:inherit; font-size:11px; font-weight:600; }
 .task-card-actions .task-done { background:#dfe8dc; }
 .task-card-actions .task-delete { background:#f0e2dc; color:#84584d; }
 .task-history-item { color:#667365; font-size:12px; line-height:1.5; }
@@ -1402,6 +1402,22 @@ nav#mainNav button:active { transform:none; }
   .solar-metric { padding:11px; }
   .solar-metric-label { font-size:9px; }
   .solar-metric-value { font-size:19px; }
+}
+
+/* Feinschliff für dynamisch gerenderte Listen */
+.shopping-toolbar,.tasks-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin:14px 0; }
+.shopping-category { color:#718071; font-size:11px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.shopping-item { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.shopping-item-main { display:flex; align-items:center; gap:10px; min-width:0; }
+.shopping-item-name { color:#344b3d; font-size:14px; overflow-wrap:anywhere; }
+.shopping-item-store { color:#899286; font-size:11px; }
+.shopping-item-actions { display:flex; flex-wrap:wrap; gap:6px; }
+.shopping-item-actions button { border:1px solid #e0e3da; border-radius:8px; background:#eef0e9; color:#59685c; padding:7px 9px; font:600 11px inherit; }
+.shopping-check,.task-check { accent-color:#607b62; }
+.tasks-tab { cursor:pointer; }
+@media(max-width:600px) {
+  .shopping-item { align-items:flex-start; }
+  .shopping-item-actions { flex-shrink:0; }
 }
 </style>
 </head>
