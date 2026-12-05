@@ -2407,7 +2407,7 @@ body.logged-out #appView{display:none!important;}
     <p>Bitte meldet euch mit eurem Familienkonto an.</p>
     <form id="loginForm" autocomplete="on">
       <label for="email">E-Mail-Adresse</label>
-      <input id="email" name="username" type="email" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required>
+      <input id="email" name="username" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required>
       <label for="password">Passwort</label>
       <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <button class="action-btn primary" id="loginButton" type="submit">Anmelden</button>
@@ -5583,11 +5583,11 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=7", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=8", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
-          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v7")) {
+          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v8")) {
             sessionStorage.setItem("familienzentrale-sw-reloaded-v4","1");
             window.location.reload();
           }
