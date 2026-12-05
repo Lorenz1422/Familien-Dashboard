@@ -2295,7 +2295,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 /* iPad quer: komplette Familien-Übersicht ohne vertikales Scrollen */
 @media screen and (pointer:coarse) and (min-width:700px) and (max-width:1400px) and (min-height:600px) and (orientation:landscape){
-  html,body{height:100%!important;min-height:0!important;overflow:hidden!important}
+  html:not(.logged-out),body:not(.logged-out){height:100%!important;min-height:0!important;overflow:hidden!important}
   nav#mainNav{width:158px!important;min-width:158px!important;padding:12px 8px!important}
   #appView{
     position:relative!important;
@@ -2382,31 +2382,8 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 
 
-/* iPadOS PWA: im Login keine feste Viewport-Höhe und kein overflow:hidden.
-   Die Dashboard-Landscape-Regel darf das Öffnen der Bildschirmtastatur nicht blockieren. */
-html.logged-out,body.logged-out{
-  height:auto!important;
-  min-height:100%!important;
-  overflow:visible!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  -webkit-overflow-scrolling:touch!important;
-}
-body.logged-out #loginView:not(.hidden){
-  display:flex!important;
-  position:relative!important;
-  inset:auto!important;
-  width:100%!important;
-  min-height:100vh!important;
-  height:auto!important;
-  overflow:visible!important;
-  align-items:flex-start!important;
-  justify-content:center!important;
-  padding:24px 16px 48px!important;
-  box-sizing:border-box!important;
-}
-/* Im ausgeloggten Zustand alte Landscape-Regeln neutralisieren,
-   aber die Login-Maske selbst wieder vollständig im nativen Dokumentfluss lassen. */
+/* Im ausgeloggten Zustand Navigation und Dashboard ausblenden.
+   Login-Eingabefelder bleiben im nativen iOS-Standardverhalten. */
 body.logged-out nav#mainNav,
 body.logged-out nav#mainNav:not(.hidden){
   display:none!important;
@@ -2430,7 +2407,7 @@ body.logged-out #appView{display:none!important;}
     <p>Bitte meldet euch mit eurem Familienkonto an.</p>
     <form id="loginForm" autocomplete="on">
       <label for="email">E-Mail-Adresse</label>
-      <input id="email" name="username" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" required>
+      <input id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <label for="password">Passwort</label>
       <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
       <button class="action-btn primary" id="loginButton" type="submit">Anmelden</button>
