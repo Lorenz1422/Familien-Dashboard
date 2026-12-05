@@ -2396,6 +2396,38 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   }
   body.logged-out #loginView .login-card{position:relative!important;z-index:10001!important}
 }
+
+
+/* Korrektur: Login immer ohne Dashboard-Navigation darstellen.
+   Verhindert, dass ältere iPad-/Landscape-Regeln die Navigation einblenden. */
+html.logged-out,body.logged-out{
+  height:auto!important;min-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+body.logged-out{padding:0 0 32px!important;-webkit-overflow-scrolling:touch!important}
+body.logged-out nav#mainNav,
+body.logged-out nav#mainNav:not(.hidden){
+  display:none!important;visibility:hidden!important;pointer-events:none!important;
+}
+body.logged-out #appView{display:none!important}
+body.logged-out #loginView:not(.hidden){
+  display:flex!important;position:relative!important;inset:auto!important;
+  width:100%!important;max-width:none!important;min-height:100vh!important;height:auto!important;
+  margin:0!important;padding:24px 16px 48px!important;
+  align-items:flex-start!important;justify-content:center!important;
+  overflow:visible!important;z-index:10000!important;
+  background:var(--paper,#f7f3e7)!important;box-sizing:border-box!important;
+}
+body.logged-out #loginView .login-card{
+  position:relative!important;width:100%!important;max-width:440px!important;
+  margin:24px auto!important;z-index:10001!important;pointer-events:auto!important;
+}
+body.logged-out #loginView input{
+  display:block!important;width:100%!important;min-height:48px!important;
+  font-size:16px!important;touch-action:manipulation!important;
+  -webkit-user-select:text!important;user-select:text!important;
+}
+
 </style>
 </head>
 
@@ -5587,11 +5619,11 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=4", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=6", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
-          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v4")) {
+          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v6")) {
             sessionStorage.setItem("familienzentrale-sw-reloaded-v4","1");
             window.location.reload();
           }
