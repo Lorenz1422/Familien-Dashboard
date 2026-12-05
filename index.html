@@ -48,6 +48,7 @@ header {
 }
 h1 { margin:0; font-size:27px; font-weight:700; letter-spacing:-.6px; }
 .subtitle { margin-top:5px; color:var(--muted); font-size:14px; }
+.header-date { margin-top:3px; color:var(--muted); font-size:12px; }
 .clock-area { text-align:right; flex-shrink:0; }
 .clock { font-size:39px; font-weight:700; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
 .weather { margin-top:3px; font-size:15px; color:#655B50; }
@@ -755,7 +756,8 @@ a { color:#655B50; overflow-wrap:anywhere; }
     <div class="brand-icon">❤️</div>
     <div>
       <h1>Unsere Familienzentrale</h1>
-      <div class="subtitle" id="date">Willkommen bei uns zu Hause</div>
+      <div class="subtitle" id="greeting">Hallo Familie Lorenz!</div>
+      <div class="header-date" id="date"></div>
     </div>
   </div>
   <div class="header-right">
@@ -1168,8 +1170,8 @@ a { color:#655B50; overflow-wrap:anywhere; }
             <div>
               <label for="taskAssignee">Wer ist zuständig?</label>
               <select id="taskAssignee">
-                <option value="Mama">👩 Mama</option>
-                <option value="Papa">👨 Papa</option>
+                <option value="Anne">👩 Anne</option>
+                <option value="Andy">👨 Andy</option>
                 <option value="Gemeinsam" selected>👨‍👩‍👧 Gemeinsam</option>
               </select>
             </div>
@@ -1353,10 +1355,32 @@ function formatWeekRange(start) {
   return startText + " – " + endText;
 }
 
+function taskAssigneeValue(value) {
+  if (value === "Papa") return "Andy";
+  if (value === "Mama") return "Anne";
+  return value || "Gemeinsam";
+}
+
+function taskAssigneeLabel(value) {
+  var normalized = taskAssigneeValue(value);
+  if (normalized === "Andy") return "👨 Andy";
+  if (normalized === "Anne") return "👩 Anne";
+  return "👨‍👩‍👧 Gemeinsam";
+}
+
 function updateClock() {
   var now = new Date();
   document.getElementById("clock").textContent =
     now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  var hour = now.getHours();
+  var greeting = hour < 10
+    ? "☀️ Guten Morgen, Familie Lorenz!"
+    : hour < 18
+      ? "👋 Servus, Familie Lorenz!"
+      : hour < 22
+        ? "🌇 Guten Abend, Familie Lorenz!"
+        : "🌙 Gute Nacht, Familie Lorenz!";
+  document.getElementById("greeting").textContent = greeting;
   document.getElementById("date").textContent =
     now.toLocaleDateString("de-DE",{
       weekday:"long",day:"numeric",month:"long",year:"numeric"
@@ -3529,7 +3553,7 @@ function createTaskCard(task) {
   var meta = document.createElement("div");
   meta.className = "task-card-meta";
   var dueText = task.faellig_am < today ? "Überfällig seit " : "Fällig: ";
-  meta.textContent = task.zustaendig + " · " + dueText + taskDateLabel(task.faellig_am) +
+  meta.textContent = taskAssigneeLabel(task.zustaendig) + " · " + dueText + taskDateLabel(task.faellig_am) +
     (task.wiederholung === "intervall" ? " · Alle " + task.intervall_anzahl + " " +
       (task.intervall_einheit === "tage" ? "Tag(e)" : task.intervall_einheit === "wochen" ? "Woche(n)" : "Monat(e)") : " · Einmalig");
   main.appendChild(meta);
@@ -3610,7 +3634,7 @@ function renderTasks() {
       var item = document.createElement("div");
       item.className = "task-history-item";
       var date = new Date(entry.erledigt_am);
-      item.textContent = "✓ " + entry.aufgabe_titel + " · " + entry.zustaendig +
+      item.textContent = "✓ " + entry.aufgabe_titel + " · " + taskAssigneeLabel(entry.zustaendig) +
         " · erledigt am " + date.toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"});
       historyList.appendChild(item);
     });
@@ -3628,12 +3652,12 @@ function renderHomeTaskPreview() {
   weekEnd.setDate(weekEnd.getDate()+6);
   var endKey = localDateString(weekEnd);
   var active = familyTasks.filter(function(t) { return t.aktiv; });
-  ["Papa","Mama","Gemeinsam"].forEach(function(who) {
-    var count = active.filter(function(t) { return t.zustaendig === who; }).length;
+  ["Andy","Anne","Gemeinsam"].forEach(function(who) {
+    var count = active.filter(function(t) { return taskAssigneeValue(t.zustaendig) === who; }).length;
     var row = document.createElement("div");
     row.className = "task-home-row";
     var label = document.createElement("span");
-    label.textContent = who === "Papa" ? "👨 Papa" : who === "Mama" ? "👩 Mama" : "👨‍👩‍👧 Gemeinsam";
+    label.textContent = taskAssigneeLabel(who);
     var badge = document.createElement("span");
     badge.className = "task-count";
     badge.textContent = count + " offen";
@@ -3697,7 +3721,7 @@ function editTask(task) {
   editingTaskId = task.id;
   document.getElementById("taskTitle").value = task.titel || "";
   document.getElementById("taskDescription").value = task.beschreibung || "";
-  document.getElementById("taskAssignee").value = task.zustaendig;
+  document.getElementById("taskAssignee").value = taskAssigneeValue(task.zustaendig);
   document.getElementById("taskDueDate").value = task.faellig_am;
   document.getElementById("taskRepeat").value = task.wiederholung;
   document.getElementById("taskInterval").value = task.intervall_anzahl || 1;
