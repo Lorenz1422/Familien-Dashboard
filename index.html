@@ -2007,6 +2007,52 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 @media(max-width:760px){.home-hero{align-items:flex-start;gap:12px}.home-hero-copy{flex:1 1 auto}.home-hero h2{font-size:clamp(25px,6vw,34px)}.home-hero-side{flex-wrap:wrap;gap:8px}.home-clock{font-size:23px}.home-date-pill{display:none}.home-button{width:34px;height:34px}}
 @media(max-width:480px){.home-hero{gap:8px}.home-hero-side{gap:6px}.home-clock{font-size:20px}.home-button{width:31px;height:31px;font-size:14px}.home-hero h2{font-size:25px}}
 
+
+/* Wetter dauerhaft sichtbar in der Kopfzeile */
+.home-hero{align-items:center}
+.home-hero-copy{min-width:0;flex:1}
+.home-hero-side{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto}
+.home-date-pill{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;width:max-content;max-width:100%;margin-top:12px;padding:8px 12px;font-size:11px;white-space:normal}
+.home-weather-inline{padding-left:10px;border-left:1px solid #cbd2c4;white-space:nowrap}
+.home-clock{white-space:nowrap;font-size:clamp(23px,2.7vw,34px)}
+@media(max-width:760px){
+ .home-hero{flex-direction:row;align-items:center;gap:10px}
+ .home-hero-copy{flex:1 1 auto}
+ .home-hero h2{font-size:clamp(25px,6vw,36px)}
+ .home-hero-side{flex-direction:column;align-items:flex-end;gap:7px}
+ .home-date-pill{display:inline-flex;flex-direction:row;align-items:center;align-self:flex-start;gap:8px;margin-top:10px;padding:7px 10px;font-size:10px}
+ .home-weather-inline{padding-left:8px}
+ .home-clock{font-size:22px}
+ .home-button{width:33px;height:33px}
+}
+@media(max-width:420px){
+ .home-hero h2{font-size:25px}
+ .home-hero p{font-size:12px}
+ .home-hero-side{gap:6px}
+ .home-clock{font-size:19px}
+ .home-date-pill{font-size:9px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body{padding:0 0 70px!important}
+ #appView{width:100%!important;margin:0!important;padding:12px 18px 24px!important;max-width:none!important}
+ nav#mainNav{position:fixed!important;left:6px!important;right:6px!important;top:auto!important;bottom:6px!important;width:auto!important;height:auto!important;min-height:52px!important;padding:5px!important;display:flex!important;flex-direction:row!important;justify-content:space-around!important;align-items:stretch!important;gap:3px!important;z-index:100}
+ nav#mainNav::before,.nav-section-label,.nav-side-note{display:none!important}
+ nav#mainNav button{flex:1 1 0!important;width:auto!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:5px 2px!important;font-size:9px!important;line-height:1.1!important}
+ nav#mainNav button .nav-ico{width:auto!important;font-size:15px!important}
+ .home-hero{margin-bottom:13px!important}
+ .home-hero h2{font-size:clamp(24px,4vw,32px)!important}
+ .home-hero p{font-size:11px!important}
+ .home-date-pill{margin-top:7px!important;padding:5px 9px!important;font-size:9px!important}
+ .home-clock{font-size:22px!important}
+ .home-button{width:31px!important;height:31px!important}
+ .home-section-heading{margin-bottom:8px!important}
+ .dashboard.editorial-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .dashboard.editorial-dashboard>.card{padding:12px!important}
+ .home-vehicles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .home-vehicles .vehicle-photo{height:105px!important}
+ .home-vehicles .vehicle-tile-body{padding:10px 12px!important}
+}
+
 </style>
 </head>
 
@@ -2037,7 +2083,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
   <!-- STARTSEITE -->
   <section id="start" class="page active">
-<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p></div><div class="home-hero-side"><button class="home-button" type="button" onclick="showPage('start',document.getElementById('navStart'))" aria-label="Zur Startseite">L</button><div class="home-clock" id="clock">--:--</div><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">☀ Wetter</span></div></div></section>
+<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><button class="home-button" type="button" onclick="showPage('start',document.getElementById('navStart'))" aria-label="Zur Startseite">L</button><div class="home-clock" id="clock">--:--</div></div></section>
 <div class="home-section-heading"><h2>Heute bei uns</h2><span>Euer Tag im Überblick</span></div>
 <div class="dashboard editorial-dashboard">
 <article class="card calendar-home-card"><div class="card-label">Euer Tag im Überblick</div><h2>Was heute ansteht</h2><div id="homeCalendarToday" class="home-calendar-today"><div class="calendar-event">Die heutigen Termine werden geladen …</div></div><button class="action-btn" type="button" onclick="showPage('kalender',document.getElementById('navKalender'))">Kalender öffnen →</button></article>
