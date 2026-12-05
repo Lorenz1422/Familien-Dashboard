@@ -2899,7 +2899,9 @@ function showLoggedOut() {
   document.body.classList.remove("dashboard-active");
   document.getElementById("loginView").classList.remove("hidden");
   document.getElementById("appView").classList.add("hidden");
-  document.getElementById("mainNav").classList.add("hidden");
+  var mainNav = document.getElementById("mainNav");
+  mainNav.classList.add("hidden");
+  mainNav.style.setProperty("display","none","important");
 }
 
 function showLoggedIn() {
@@ -2907,7 +2909,9 @@ function showLoggedIn() {
   document.body.classList.add("dashboard-active");
   document.getElementById("loginView").classList.add("hidden");
   document.getElementById("appView").classList.remove("hidden");
-  document.getElementById("mainNav").classList.remove("hidden");
+  var mainNav = document.getElementById("mainNav");
+  mainNav.classList.remove("hidden");
+  mainNav.style.removeProperty("display");
   document.getElementById("accountEmail").textContent =
     currentUser ? currentUser.email : "Angemeldet";
 }
@@ -5573,11 +5577,11 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function() {
     try {
       var hadController = !!navigator.serviceWorker.controller;
-      var registration = await navigator.serviceWorker.register("./service-worker.js?v=12", {updateViaCache:"none"});
+      var registration = await navigator.serviceWorker.register("./service-worker.js?v=13", {updateViaCache:"none"});
       await registration.update();
       if (hadController) {
         navigator.serviceWorker.addEventListener("controllerchange", function() {
-          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v12")) {
+          if (!sessionStorage.getItem("familienzentrale-sw-reloaded-v13")) {
             sessionStorage.setItem("familienzentrale-sw-reloaded-v11","1");
             window.location.reload();
           }
