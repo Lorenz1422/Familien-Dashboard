@@ -2391,6 +2391,22 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
 
 
+
+/* Familienzitat: bewusst präsenter Platz im Startseiten-Kopf */
+.home-hero p.home-daily-quote{
+  max-width:760px!important;
+  margin:8px 0 0!important;
+  color:var(--muted)!important;
+  font:italic 500 clamp(15px,1.55vw,19px)/1.45 Georgia,"Times New Roman",serif!important;
+  letter-spacing:.005em;
+}
+@media(max-width:760px){
+  .home-hero p.home-daily-quote{
+    margin:5px 0 0!important;
+    font-size:clamp(13px,3.2vw,16px)!important;
+    line-height:1.35!important;
+  }
+}
 </style>
 </head>
 
@@ -2421,7 +2437,7 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
 
   <!-- STARTSEITE -->
   <section id="start" class="page active">
-<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p>Alles Wichtige für euren Tag an einem Ort.</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><div class="home-clock" id="clock">--:--</div></div></section>
+<section class="home-hero"><div class="home-hero-copy"><div class="home-eyebrow">ZUSAMMEN DURCH DEN ALLTAG</div><h2 id="homeGreeting">Guten Morgen,<br>Familie Lorenz.</h2><p id="homeDailyQuote" class="home-daily-quote">Euer Familienzitat des Tages wird geladen …</p><div class="home-date-pill"><span id="homeDateLabel">Heute</span><span class="home-weather-inline" id="homeWeatherInline">🌤 Wetter lädt …</span></div></div><div class="home-hero-side"><div class="home-clock" id="clock">--:--</div></div></section>
 <div class="home-section-heading"><h2>Heute bei uns</h2><span>Euer Tag im Überblick</span></div>
 <div class="dashboard editorial-dashboard">
 <article class="card calendar-home-card"><div class="card-label">Euer Tag im Überblick</div><h2>Was heute ansteht</h2><div id="homeCalendarToday" class="home-calendar-today"><div class="calendar-event">Die heutigen Termine werden geladen …</div></div><button class="action-btn" type="button" onclick="showPage('kalender',document.getElementById('navKalender'))">Kalender öffnen →</button></article>
@@ -2745,7 +2761,6 @@ nav#mainNav .account-line .action-btn{background:#506657;color:#fff;border:1px s
   <button id="navEinkaufen" onclick="showPage('einkaufen',this)"><span class="nav-ico">🛒</span><span>Einkauf</span></button>
   <button id="navEssen" onclick="showPage('essen',this)"><span class="nav-ico">♨</span><span>Essen & Rezepte</span></button>
 
-  <div class="nav-side-note" id="navSideQuote">Ein guter Tag beginnt<br>mit einem guten Überblick.</div>
   
 </nav>
 
@@ -5281,9 +5296,9 @@ function setupRealtime() {
     .subscribe();
 }
 
-/* Zufälliger Familiengedanke im Querformat */
+/* Tägliches Familienzitat auf der Startseite – auf allen Geräten sichtbar */
 (function(){
-  var quoteBox=document.getElementById("navSideQuote");
+  var quoteBox=document.getElementById("homeDailyQuote");
   if(!quoteBox)return;
   var quotes=[
     "Familie ist das kleine Wort für ein großes Zuhause.",
@@ -5543,25 +5558,15 @@ function setupRealtime() {
     "Wir können heute freundlich sein – das ist schon viel.",
     "Liebe heißt, auch morgen wieder füreinander da zu sein."
   ];
-  var landscape=window.matchMedia("(orientation:landscape) and (max-height:600px) and (max-width:1100px)").matches;
-  if(landscape){
-    var quote=quotes[Math.floor(Math.random()*quotes.length)];
-    try{
-      var deckKey="familienzentrale-family-quotes-v1";
-      var deck=JSON.parse(localStorage.getItem(deckKey)||"null");
-      if(!Array.isArray(deck)||!deck.length||deck.some(function(i){return !Number.isInteger(i)||i<0||i>=quotes.length;})){
-        deck=quotes.map(function(_,i){return i;});
-        for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=deck[i];deck[i]=deck[j];deck[j]=t;}
-      }
-      var next=deck.pop();
-      localStorage.setItem(deckKey,JSON.stringify(deck));
-      quote=quotes[next];
-    }catch(error){}
-    quoteBox.textContent="„"+quote+"“";
-    quoteBox.setAttribute("aria-label","Familiengedanke des Tages");
-  }
+  var today=new Date();
+  var dayKey=String(today.getFullYear())+"-"+String(today.getMonth()+1)+"-"+String(today.getDate());
+  var hash=0;
+  for(var i=0;i<dayKey.length;i++) hash=(hash*31+dayKey.charCodeAt(i))>>>0;
+  var quote=quotes[hash%quotes.length];
+  quoteBox.textContent="„"+quote+"“";
+  quoteBox.setAttribute("aria-label","Familienzitat des Tages");
 })();
- 
+
 /* START */
 updateClock();
 setInterval(updateClock,1000);
